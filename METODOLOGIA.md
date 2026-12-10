@@ -47,13 +47,33 @@ Cada proposição pertence a um só grupo, e o tipo oficial aparece sempre junto
 
 Sessões da lista oficial com data a partir de 01/01/2025 e até a data da coleta, excluindo as que têm "CANCELADA" na descrição. Separadas por tipo (Ordinária, Extraordinária, Solene).
 
-## Presença e votos
+## Autor principal
 
-Não calculados. Ver LIMITACOES.md. Quando houver dados oficiais, a fórmula prevista é: presença = sessões com presença registrada ÷ sessões realizadas enquanto o vereador estava em exercício, mostrando sempre o número de sessões consideradas e as exclusões.
+Para cada documento, a API informa o autor principal (`AutorRequerenteDados.nomeRazao`). Quando ele é o próprio vereador (nome completo igual, sem diferenciar acentos), o documento conta como "autor principal". Os demais documentos da lista do vereador são de coautoria ou assinatura conjunta; a fonte não separa esses dois casos.
+
+## Presença
+
+- Fonte: relatórios mensais oficiais (FONTES.md).
+- Presença = sessões com situação "Presença" ÷ sessões em que o nome aparece no relatório. Separado por ano e por tipo (ordinária, extraordinária).
+- Ausência justificada é mostrada à parte. Nenhum relatório traz ausência sem justificativa; o site não deduz faltas.
+- Sessões em que o nome não aparece (vereador fora do cargo) não entram na conta. Sessões sem relatório não entram e são listadas.
+- Conferência automática: cada sessão tem exatamente 25 nomes (o tamanho da Câmara).
+
+## Votos
+
+Não calculados. Ver LIMITACOES.md.
+
+## Emendas parlamentares
+
+Por vereador e por orçamento (exercício): quantidade de emendas, quantas para entidades e para secretarias, e as somas de valor previsto, empenhado, liquidado e pago, como no portal. Os quatro valores são etapas diferentes e nunca são somados entre si.
+
+## Despesas da Câmara
+
+Dados do TCE-SP, órgão "CÂMARA MUNICIPAL DE SOROCABA". Empenhado líquido = Empenhado + Reforço − Anulação. Liquidado e pago são as somas dos eventos "Valor Liquidado" e "Valor Pago". Maiores recebedores: pessoas jurídicas, pela soma do valor pago no ano. Pessoas físicas: só a soma, sem nomes.
 
 ## Meu bairro (versão inicial)
 
-Busca, sem diferenciar acentos e maiúsculas, de todas as palavras digitadas (com 2 letras ou mais) na ementa oficial de cada Indicação. Cada pedido aparece uma vez, com todos os seus autores.
+Consulta direta à API oficial: Indicações cujo assunto contém o texto digitado (filtro `assunto` da própria Câmara), no ano escolhido. O resultado e a ordem são os da Câmara.
 
 ## O que o site não faz
 

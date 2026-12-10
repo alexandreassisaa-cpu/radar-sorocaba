@@ -29,6 +29,8 @@ jobs:
       - name: Conferir que os dados existem e são JSON válido
         run: python3 -c "import json; d=json.load(open('site/dados/dados.json', encoding='utf-8')); assert len(d['vereadores'])>=20; print('ok', len(d['vereadores']), 'vereadores, coletado em', d['coletado'])"
       - uses: actions/configure-pages@v5
+      - name: Embutir os dados na página (mesmo resultado se já estiverem embutidos)
+        run: python3 coletor/gerar_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

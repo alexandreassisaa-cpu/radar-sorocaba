@@ -1,5 +1,15 @@
 # CHANGELOG.md — histórico de alterações
 
+## 10/12/2026 (noite) — segunda etapa
+
+- **Carregamento:** os dados validados passam a ser embutidos na página (`coletor/gerar_site.py`). O site não depende mais de uma segunda requisição; se algo falhar, aparece uma mensagem com a data da última atualização, nunca "Carregando" sem fim. Quem não executa JavaScript vê um resumo estático.
+- **Correção (presença):** o site e a documentação diziam que a Câmara não publica presença. Ela publica relatórios mensais em PDF, encontrados nesta etapa. A presença passou a ser mostrada por vereador, com fórmula e exclusões. Motivo: informação anterior incompleta.
+- **Novas fontes:** emendas parlamentares (portal de emendas da Câmara) e despesas da Câmara (TCE-SP), com conferência descrita em AUDITORIA.md.
+- **Autoria:** cada número de propostas mostra quantos documentos têm o vereador como autor principal.
+- **Meu bairro e projetos de lei:** consulta direta ao sistema oficial da Câmara (o arquivo `pedidos.json`, que não existia, deixou de ser necessário).
+- **Identidade visual:** vermelho, amarelo-ouro e grafite, inspirados na bandeira de Sorocaba, sem brasão nem símbolo oficial; aviso "Site independente" fixo no topo. Regra do CLAUDE.md atualizada.
+- **Fotografias:** não incluídas por falta de autorização de reutilização localizada; ícone neutro igual para todos.
+
 ## 10/12/2026 (19h30) — repositório no GitHub e publicação
 
 - Arquivos enviados ao repositório `alexandreassisaa-cpu/radar-sorocaba` (PR nº 1).

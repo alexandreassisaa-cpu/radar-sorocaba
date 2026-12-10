@@ -72,12 +72,58 @@ def main():
             velho = ant.get((v["id"], a))
             if velho and x["total"] < velho * 0.9:
                 erros.append(f"{v['nome']} {a}: total caiu de {velho} para {x['total']}")
-        ids = [p["id"] for p in v["projetos"]]
+        ids = [p["id"] for p in (v.get("projetos") or [])]
         if len(ids) != len(set(ids)):
             erros.append(f"{v['nome']}: projeto repetido")
-        for p in v["projetos"]:
+        for p in (v.get("projetos") or []):
             if p["d"] and p["d"][-4:] != str(p["a"]):
                 avisos.append(f"{v['nome']}: projeto {p['s']} {p['n']}/{p['a']} com data {p['d']}")
+
+    # autoria principal nunca passa do total
+    for v in d["vereadores"]:
+        for a, x in v["anos"].items():
+            if "principal" in x and x["principal"] > x["total"]:
+                erros.append(f"{v['nome']} {a}: autor principal ({x['principal']}) maior que o total")
+
+    # presença: cada sessão do relatório lista 25 cadeiras; presença + justificadas ≤ listadas
+    pi = d.get("presenca_info")
+    if pi:
+        if set(pi.get("situacoes_encontradas", [])) - {"Presença", "Ausência Justificada"}:
+            erros.append(f"presença: situação nova nos relatórios: {pi['situacoes_encontradas']} (revisar o site antes)")
+        for ano, tipos in pi["sessoes_com_relatorio"].items():
+            for t, nsess in tipos.items():
+                soma = sum(v.get("presenca", {}).get(ano, {}).get(t, [0])[0] for v in d["vereadores"])
+                if soma != 25 * nsess:
+                    erros.append(f"presença {ano} {t}: {soma} registros para {nsess} sessões (esperado {25 * nsess})")
+        for v in d["vereadores"]:
+            for ano, tipos in v.get("presenca", {}).items():
+                for t, (n, pr, aj) in tipos.items():
+                    if pr + aj > n:
+                        erros.append(f"presença {v['nome']} {ano} {t}: soma maior que sessões")
+
+    # emendas: pago ≤ liquidado ≤ empenhado; totais batem com a soma por vereador
+    ei = d.get("emendas_info")
+    if ei:
+        for ano, tot in ei["totais"].items():
+            soma = sum(v.get("emendas", {}).get(ano, {}).get("n", 0) for v in d["vereadores"])
+            if soma != tot["n"]:
+                erros.append(f"emendas {ano}: soma por vereador {soma} ≠ total {tot['n']}")
+        for v in d["vereadores"]:
+            for ano, e in v.get("emendas", {}).items():
+                if not e["pago"] <= e["liquidado"] <= e["empenhado"]:
+                    erros.append(f"emendas {v['nome']} {ano}: pago/liquidado/empenhado fora de ordem")
+
+    # despesas: valores anuais = soma dos meses; pago ≤ liquidado ≤ empenhado líquido (tolerância de restos)
+    dc = d.get("despesas_camara")
+    if dc:
+        for ano, x in dc["anos"].items():
+            ms = [m for m in dc["meses"] if m[0].startswith(ano + "-")]
+            if sum(m[6] for m in ms) != x["pago"]:
+                erros.append(f"despesas {ano}: pago anual ≠ soma dos meses")
+            if x["pago"] < 0 or x["empenhado_liquido"] <= 0:
+                erros.append(f"despesas {ano}: valores inválidos")
+            if x["pago"] > x["liquidado"] * 1.02:
+                avisos.append(f"despesas {ano}: pago maior que liquidado (restos a pagar?)")
 
     ids = [p[0] for p in pedidos]
     if len(ids) != len(set(ids)):
