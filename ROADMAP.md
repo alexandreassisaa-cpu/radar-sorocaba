@@ -9,11 +9,14 @@
 | 5. Transparência financeira da Câmara e emendas | A fazer: verificar fontes primeiro |
 | 6. Prefeitura | A fazer: verificar fontes primeiro |
 | 7. Auditoria | Conferência parcial feita na Fase 2 (AUDITORIA.md) |
-| 8. Publicação no GitHub Pages | Depende de você criar o repositório (README.md) |
-| 9. Automação | Robô e agendamento escritos; nunca executados no GitHub |
+| 8. Publicação no GitHub Pages | Configurada em 10/12/2026 (workflow "Publicar site") |
+| 9. Automação | Robô pronto; aguarda um computador no Brasil registrado como runner (a Câmara não responde aos servidores do GitHub) |
 | 10. Aperfeiçoamento | A fazer |
 
 ## Pendências registradas
+
+- Registrar o runner no Brasil e criar a variável `RADAR_RUNNER` (README, "Robô diário").
+- Perguntar à Câmara se o bloqueio de acessos do exterior é intencional.
 
 - Pedir à Câmara (LAI): correção do detalhe de sessão (erro 500), publicação de presença e votos nominais, e por que a lista pública por autor não mostra 13 documentos que a API inclui (AUDITORIA.md, seção 2).
 - Datas de início e fim do exercício de cada vereador (suplências e licenças).

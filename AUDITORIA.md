@@ -68,9 +68,13 @@ O filtro `ano` da API (e as listas da Câmara) usa o ano do número oficial do d
 - Mesma estrutura e mesmos critérios para os 27 nomes; ordem alfabética; nenhum ranking, nota ou destaque.
 - Nenhum texto opinativo; presença e votos marcados como "dado indisponível", nunca zero.
 
+## 7. Teste de conexão do robô (10/12/2026, 19h23)
+
+Execução nº 48661775450 do workflow "Testar conexão com a Câmara", nos servidores do GitHub: `curl: (28) Connection timed out after 120002 milliseconds` na primeira consulta. Resultado: **falhou**. Consequência: o robô diário foi configurado para rodar num computador no Brasil e fica parado até esse computador ser registrado. O site foi publicado com os dados validados de 10/12/2026.
+
 ## Não verificado nesta fase
 
-- Robô no GitHub Actions: o código foi escrito, mas **nunca executado** lá. O ambiente onde ele foi escrito não alcança o servidor da Câmara, e o GitHub não está conectado. Também não se sabe se o servidor da Câmara aceita conexões vindas dos servidores do GitHub (no exterior).
+- Robô diário: nunca executou uma coleta completa automática. Dos servidores do GitHub, a Câmara não responde (item 7); falta registrar um computador no Brasil.
 - `validar.py` foi executado com os dados reais desta prévia (aprovado) e com uma cópia adulterada em que um total caiu de 569 para 1 (reprovado, sem copiar nada para o site). `coletar.py` passou na verificação de sintaxe, mas não rodou com acesso à Câmara; a coleta real desta prévia foi feita no navegador, com o mesmo método (mesmos endpoints e paginação).
 - Lista de projetos de lei e arquivo de pedidos (`pedidos.json`): não incluídos na prévia; serão gerados pelo robô.
 - Valores financeiros: não há nesta fase.

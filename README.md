@@ -21,22 +21,37 @@ coletor/coletar.py  →  saida_coleta/  →  coletor/validar.py  →  site/dados
       (baixa da API da Câmara)            (confere; se falhar, para)        (site publicado)
 ```
 
-O robô (`.github/workflows/atualizar.yml`) roda todo dia às 03:17 de Brasília. Se a coleta ou a validação falhar, nada é publicado e o GitHub manda um e-mail de aviso.
+O robô (`.github/workflows/atualizar.yml`) roda todo dia às 07:17 de Brasília, num computador no Brasil (ver abaixo). Se a coleta ou a validação falhar, nada é publicado e o GitHub manda um e-mail de aviso.
 
-## Publicar no GitHub Pages — passo a passo (sem programar)
+## Como o site é publicado
 
-1. **Criar conta**: acesse github.com, clique em *Sign up* e siga as instruções (e-mail, senha, nome de usuário). É grátis.
-2. **Criar o repositório**: depois de entrar, clique no **+** (canto superior direito) → *New repository*. Em *Repository name* escreva `radar-sorocaba`. Marque **Public** (o GitHub Pages grátis exige repositório público). Clique em *Create repository*.
-3. **Enviar os arquivos**: na página do repositório vazio, clique em *uploading an existing file*. Descompacte o arquivo `radar-sorocaba.zip` no seu computador e arraste **todo o conteúdo da pasta** (não a pasta em si) para a janela. Clique em *Commit changes*.
-   - A pasta `.github` às vezes fica oculta. No Windows: Explorador de Arquivos → Exibir → marcar "Itens ocultos". No Mac: Cmd + Shift + ponto. Se ela não subir, o robô não funciona.
-4. **Ligar o GitHub Pages**: no repositório, clique em **Settings** → no menu da esquerda, **Pages** → em *Build and deployment* → *Source*, escolha **GitHub Actions**.
-5. **Dar permissão ao robô**: ainda em **Settings** → **Actions** → **General** → em *Workflow permissions*, marque **Read and write permissions** → *Save*.
-6. **Testar a conexão**: aba **Actions** → à esquerda, **Testar conexão com a Câmara** → **Run workflow**. Leva menos de 1 minuto e não publica nada. Se aparecer `HTTP 200` nas três linhas, o GitHub consegue acessar a Câmara.
-7. **Rodar a primeira coleta**: aba **Actions** → **Atualizar dados e publicar** → **Run workflow**. Pode levar até 1 hora, porque o servidor da Câmara é lento. Só publica se a validação passar.
-8. **Ver o resultado**: quando aparecer um ✓ verde, volte em **Settings → Pages**. O endereço do site aparece lá, no formato `https://SEU-USUARIO.github.io/radar-sorocaba/`. Se aparecer um ✗ vermelho, clique nele para ver a mensagem e peça ajuda ao Claude colando o erro.
-9. **Conectar o Claude ao repositório (opcional, para próximas fases)**: em claude.ai, vá em *Settings → Connectors* e conecte o GitHub. Na tela de autorização do GitHub, escolha **Only select repositories** e selecione só `radar-sorocaba`.
+O repositório já está configurado:
 
-O pacote já vem com uma coleta feita em 10/12/2026 (`site/dados/`), então o site funciona mesmo antes da primeira execução do robô.
+- **Publicar site** (`.github/workflows/publicar.yml`): publica a pasta `site/` no GitHub Pages sempre que algo muda nela, ou pelo botão *Run workflow*. Endereço: https://alexandreassisaa-cpu.github.io/radar-sorocaba/
+- **Atualizar dados e publicar** (`.github/workflows/atualizar.yml`): o robô diário (07:17 de Brasília). Coleta, valida e publica; se algo falhar, não publica.
+- **Testar conexão com a Câmara** (`.github/workflows/testar-conexao.yml`): teste rápido, não publica nada.
+
+## Robô diário: por que precisa de um computador no Brasil
+
+Em 10/12/2026, o teste feito a partir dos servidores do GitHub (no exterior) falhou: a conexão com o servidor da Câmara não abriu ("Connection timed out" após 2 minutos). Do Brasil, a mesma consulta responde em menos de 1 segundo. O projeto não contorna bloqueios (CLAUDE.md), então o robô roda num computador comum, no Brasil, do mesmo jeito que você acessa o site da Câmara pelo navegador. Enquanto isso não for feito, o agendamento diário fica **parado sem erro** e o site mostra a última coleta validada.
+
+Recomendação: escreva à Câmara (Fale Conosco ou Lei de Acesso à Informação) perguntando se o bloqueio de acessos do exterior é intencional e se há objeção a uma consulta diária identificada à API pública. Registre a resposta no CHANGELOG.
+
+### Ligar o robô no seu computador (uma vez só)
+
+O computador precisa estar ligado e com internet no horário do robô (07:17). Se preferir outro horário, peça ao Claude para mudar.
+
+1. No GitHub, abra o repositório → **Settings** → **Actions** → **Runners** → botão **New self-hosted runner**.
+2. Escolha o sistema do seu computador (Windows, macOS ou Linux). O GitHub mostra uma lista de comandos.
+3. Abra o terminal (Windows: *PowerShell*; Mac: *Terminal*) e copie e cole os comandos da seção **Download**, um por vez.
+4. Depois cole o comando da seção **Configure** (começa com `./config` ou `config.cmd`). Quando ele fizer perguntas, aperte **Enter** em todas para aceitar o padrão.
+5. Por último, rode `./run.sh` (Mac/Linux) ou `run.cmd` (Windows). Deixe essa janela aberta. Para iniciar sozinho com o computador, o GitHub explica a opção "run as a service" na mesma página.
+6. **Windows:** instale também o **Git for Windows** (git-scm.com), porque o robô usa o terminal "bash" que vem com ele.
+7. No GitHub, **Settings** → **Secrets and variables** → **Actions** → aba **Variables** → **New repository variable**. Nome: `RADAR_RUNNER`. Valor: `self-hosted`. Salve.
+8. Aba **Actions** → **Testar conexão com a Câmara** → **Run workflow** → em "Onde testar", deixe **meu-computador** → **Run workflow**. Se aparecer "Falhas: 0 de 3", está funcionando.
+9. Aba **Actions** → **Atualizar dados e publicar** → **Run workflow**. A primeira coleta leva até 1 hora.
+
+**Segurança:** num repositório público, outras pessoas podem propor mudanças. Nenhum robô deste projeto roda com propostas de terceiros (não usam o gatilho `pull_request`). Por garantia, em **Settings → Actions → General → Fork pull request workflows**, marque **Require approval for all external contributors**.
 
 ## Rodar no seu computador (opcional)
 
@@ -66,4 +81,4 @@ Antes de pedir qualquer mudança, peça ao assistente para ler o `CLAUDE.md`. El
 
 ## Custos
 
-Zero. GitHub, GitHub Pages e GitHub Actions são gratuitos para repositórios públicos. Os limites do plano grátis (2.000 minutos de Actions por mês para repositórios privados; ilimitado para públicos) não são atingidos por uma coleta diária de cerca de 1 hora. Nenhum serviço pago é usado.
+Zero. GitHub, GitHub Pages e GitHub Actions são gratuitos para repositórios públicos, e um runner no seu próprio computador também não tem custo no GitHub (só a energia e a internet do computador). Nenhum serviço pago é usado.

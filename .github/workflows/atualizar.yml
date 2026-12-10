@@ -1,13 +1,19 @@
 # Robô diário do RADAR SOROCABA.
-# Roda às 03:17 (horário de Brasília) = 06:17 UTC. Brasília não tem horário de verão desde 2019.
-# Só publica se a coleta E a validação passarem; se falhar, o site continua com a última versão válida
-# e o GitHub envia um e-mail de falha ao dono do repositório (alerta administrativo).
+#
+# IMPORTANTE: o servidor da Câmara não aceita conexões vindas dos servidores do GitHub
+# (teste de 10/12/2026: "Connection timed out"). Por isso este robô roda num computador
+# no Brasil registrado como "runner" do repositório (ver README, seção "Robô diário").
+# Enquanto a variável RADAR_RUNNER não for criada, o agendamento é pulado sem erro.
+#
+# Horário: 07:17 de Brasília (10:17 UTC). Brasília não tem horário de verão desde 2019.
+# Só publica se a coleta E a validação passarem; se falhar, o site continua com a última
+# versão válida e o GitHub envia um e-mail de falha ao dono do repositório.
 name: Atualizar dados e publicar
 
 on:
   schedule:
-    - cron: "17 6 * * *"
-  workflow_dispatch: {}   # botão "Run workflow" para rodar na hora
+    - cron: "17 10 * * *"
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -20,17 +26,21 @@ concurrency:
 
 jobs:
   coletar:
-    runs-on: ubuntu-latest
-    timeout-minutes: 300   # o servidor da Câmara é lento: a coleta completa leva cerca de 1 hora
+    if: ${{ vars.RADAR_RUNNER != '' }}
+    runs-on: ${{ vars.RADAR_RUNNER }}
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Coletar dados oficiais
-        run: python3 coletor/coletar.py
+        run: python coletor/coletar.py
       - name: Validar (bloqueia publicação se algo estiver errado)
-        run: python3 coletor/validar.py
+        run: python coletor/validar.py
       - name: Guardar dados validados no repositório (histórico)
         run: |
           git config user.name "radar-sorocaba-robo"
@@ -44,9 +54,17 @@ jobs:
           name: dados-brutos-${{ github.run_id }}
           path: dados_brutos
           retention-days: 90
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Preparar o site para publicação
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
+  publicar:
+    needs: coletar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4

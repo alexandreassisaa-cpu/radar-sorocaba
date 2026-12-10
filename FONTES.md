@@ -46,6 +46,10 @@ Paginação: parâmetros `pag` (página, começa em 1) e `qtd` (itens por págin
 
 Portal de Emendas (scmweb), Prefeitura de Sorocaba, TCE-SP, TSE (dados abertos), PNCP, Diário Oficial do Município. Serão verificadas nas Fases 5 e 6, antes de qualquer uso.
 
+## Acesso a partir do exterior
+
+Teste de 10/12/2026 (GitHub Actions, `ubuntu-latest`): conexão com `sorocaba.camarasempapel.com.br` não abriu em 120 s. Do Brasil, normal. Ver LIMITACOES.md.
+
 ## Regras do robô
 
 - User-Agent identificado: `RadarSorocaba-coletor/1.0`.

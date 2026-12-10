@@ -60,7 +60,9 @@ Todo resumo gerado recebe o rótulo **"Resumo automatizado do documento oficial"
 - `coletor/coletar.py` — baixa os dados oficiais (API da Câmara) para `saida_coleta/` e guarda as respostas originais em `dados_brutos/`.
 - `coletor/validar.py` — confere os dados e só então copia para `site/dados/`.
 - `site/` — o site estático (HTML, CSS e JS num só arquivo) que o GitHub Pages publica.
-- `.github/workflows/atualizar.yml` — o robô diário.
+- `.github/workflows/atualizar.yml` — o robô diário (roda num computador no Brasil; ver README).
+- `.github/workflows/publicar.yml` — publica `site/` no GitHub Pages.
+- `.github/workflows/testar-conexao.yml` — teste rápido de acesso à Câmara.
 - Documentação: README, FONTES, METODOLOGIA, AUDITORIA, LIMITACOES, CHANGELOG, ROADMAP.
 
 Desenvolva por fases (ROADMAP.md). Conclua e valide uma fase antes de começar a próxima.

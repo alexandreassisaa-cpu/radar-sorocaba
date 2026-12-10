@@ -1,5 +1,11 @@
 # CHANGELOG.md — histórico de alterações
 
+## 10/12/2026 (19h30) — repositório no GitHub e publicação
+
+- Arquivos enviados ao repositório `alexandreassisaa-cpu/radar-sorocaba` (PR nº 1).
+- Teste de conexão: os servidores do GitHub não conseguem acessar a Câmara (tempo esgotado). O robô diário passa a rodar num computador no Brasil e fica parado, sem erro, até ele ser registrado. Horário mudou de 03:17 para 07:17, para facilitar que o computador esteja ligado.
+- Novo workflow "Publicar site": publica a pasta `site/` no GitHub Pages com os dados já validados.
+
 ## 10/12/2026 (noite) — investigação das divergências, antes da publicação
 
 - Conferência completa contra a lista oficial: 41 lotes iguais, 13 com 1 a 3 documentos a mais na API, nenhum faltando (AUDITORIA.md).

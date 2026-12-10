@@ -1,0 +1,36 @@
+# Publica o site (pasta site/) no GitHub Pages.
+# Roda quando algo dentro de site/ muda no main, ou pelo botão "Run workflow".
+# Não coleta nada: publica os dados que já estão em site/dados/, que só chegam lá depois de validados.
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: radar-pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir que os dados existem e são JSON válido
+        run: python3 -c "import json; d=json.load(open('site/dados/dados.json', encoding='utf-8')); assert len(d['vereadores'])>=20; print('ok', len(d['vereadores']), 'vereadores, coletado em', d['coletado'])"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
