@@ -28,6 +28,10 @@ Atualizado em 10/12/2026.
 - A classificação em grupos é feita pelo tipo oficial. Projetos de Decreto Legislativo entram em "Homenagens e decisões da Câmara" mesmo quando não são homenagem. A classificação por conteúdo é a Fase 3.
 - A busca do "Meu bairro" é por palavras. Ainda não normaliza abreviações nem separa endereço específico de bairro inteiro (Fase 4).
 
+## Acesso do robô à Câmara
+
+Em 10/12/2026, o teste a partir dos servidores do GitHub Actions (no exterior) falhou: "Connection timed out" após 120 s, na primeira consulta (`/api/publico/spl/partidos`). Do Brasil, a mesma consulta responde em 0,1 s. Não se sabe se é bloqueio intencional por país, por tipo de rede ou instabilidade. O projeto não contorna o bloqueio: o robô passa a rodar num computador no Brasil (runner próprio). Pergunta registrada para a Câmara.
+
 ## Fora desta versão
 
 Gastos da Câmara, remunerações, assessores, emendas pagas, Prefeitura, contratos, fornecedores, votos recebidos na eleição (TSE). Nenhum número desses módulos é exibido.

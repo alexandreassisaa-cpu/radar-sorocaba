@@ -1,27 +1,43 @@
-# Teste rápido: os servidores do GitHub conseguem acessar a API da Câmara?
+# Teste rápido: o computador escolhido consegue acessar a API da Câmara?
 # Não coleta tudo e não publica nada. Rode pelo botão "Run workflow" na aba Actions.
+# "github": servidores do GitHub (no exterior). "meu-computador": o runner registrado (RADAR_RUNNER).
 name: Testar conexão com a Câmara
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      onde:
+        description: "Onde testar"
+        type: choice
+        options: [github, meu-computador]
+        default: meu-computador
 
 permissions:
   contents: read
 
 jobs:
   testar:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.onde == 'meu-computador' && (vars.RADAR_RUNNER || 'self-hosted') || 'ubuntu-latest' }}
     timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Consultar a API pública da Câmara
         run: |
           UA="RadarSorocaba-coletor/1.0 (projeto independente de transparencia)"
+          FALHAS=0
           for URL in \
             "https://sorocaba.camarasempapel.com.br/api/publico/spl/partidos" \
             "https://sorocaba.camarasempapel.com.br/api/publico/parlamentar/?qtd=1" \
             "https://sorocaba.camarasempapel.com.br/api/publico/proposicao/?autorID=2457&ano=2026&qtd=1"
           do
             echo "== $URL"
-            curl -sS -A "$UA" -o resposta.json -w "HTTP %{http_code} em %{time_total}s\n" --max-time 120 "$URL" || echo "FALHOU"
-            head -c 300 resposta.json; echo
+            if curl -sS -A "$UA" -o resposta.json -w "HTTP %{http_code} em %{time_total}s\n" --max-time 60 "$URL"; then
+              head -c 300 resposta.json; echo
+            else
+              echo "FALHOU"; FALHAS=$((FALHAS+1))
+            fi
           done
+          echo "Falhas: $FALHAS de 3"
+          test "$FALHAS" -eq 0
