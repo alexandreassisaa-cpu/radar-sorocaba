@@ -20,6 +20,7 @@ Uso:
     python3 coletor/coletar.py --anos 2026   # só um ano (para testes)
 """
 import argparse
+import fontes_extras  # presença, emendas e despesas (TCE-SP)
 import datetime as dt
 import hashlib
 import json
@@ -145,6 +146,42 @@ def compacto(d):
     }
 
 
+def fontes_adicionais(resultado, saida_v):
+    """Presença, emendas e despesas. Se uma fonte falhar, mantém a última versão publicada
+    daquela seção (com a data original) em vez de apagar ou zerar."""
+    pub = {}
+    caminho = os.path.join(RAIZ, "site", "dados", "dados.json")
+    if os.path.exists(caminho):
+        pub = json.load(open(caminho, encoding="utf-8"))
+    pub_v = {v["id"]: v for v in pub.get("vereadores", [])}
+    avisos = resultado.setdefault("avisos_coleta", [])
+
+    def manter(chave_info, chave_v, motivo):
+        avisos.append(f"{chave_info}: fonte indisponível nesta coleta ({motivo}); mantida a versão publicada anteriormente")
+        if chave_info in pub:
+            resultado[chave_info] = pub[chave_info]
+        for v in saida_v:
+            if chave_v and chave_v in pub_v.get(v["id"], {}):
+                v[chave_v] = pub_v[v["id"]][chave_v]
+
+    for chave_info, chave_v, func in (("presenca_info", "presenca", fontes_extras.presenca),
+                                      ("emendas_info", "emendas", fontes_extras.emendas)):
+        try:
+            por_id, info = func(saida_v)
+            if chave_info == "emendas_info" and "emendas_info" in pub:
+                info["observacoes"] = pub["emendas_info"].get("observacoes", [])  # notas revisadas à mão
+            resultado[chave_info] = info
+            for v in saida_v:
+                if v["id"] in por_id:
+                    v[chave_v] = por_id[v["id"]]
+        except Exception as e:  # noqa: BLE001
+            manter(chave_info, chave_v, e)
+    try:
+        resultado["despesas_camara"] = fontes_extras.despesas_camara()
+    except Exception as e:  # noqa: BLE001
+        manter("despesas_camara", None, e)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--anos", nargs="*", type=int)
@@ -182,9 +219,16 @@ def main():
                     reg["projetos"].append(c)
                 if c["s"] == "IND":
                     pedidos.append([c["id"], autor, c["n"], c["a"], c["d"], c["as"], c["sit"]])
+            # autor principal: o vereador é o "AutorRequerente" do documento (os demais são coautoria ou assinatura conjunta)
+            meu = fontes_extras.norm(reg["nomeCompleto"])
+            tipos_p = {}
+            for d in itens:
+                if fontes_extras.norm((d.get("AutorRequerenteDados") or {}).get("nomeRazao")) == meu:
+                    tipos_p[d.get("sigla")] = tipos_p.get(d.get("sigla"), 0) + 1
             outro_ano = sum(1 for d in itens if (d.get("data") or "")[6:10] not in ("", str(ano)))
             reg["anos"][str(ano)] = {"total": total, "baixados": len(itens), "tipos": tipos,
-                                     "apresentados_em_outro_ano": outro_ano}
+                                     "apresentados_em_outro_ano": outro_ano,
+                                     "tipos_principal": tipos_p, "principal": sum(tipos_p.values())}
         saida_v.append(reg)
 
     resumo = {}
@@ -224,6 +268,7 @@ def main():
                      "data": s.get("data"), "legislatura": s.get("legislatura"),
                      "descricao": (s.get("descricao") or "").strip()} for s in sessoes],
     }
+    fontes_adicionais(resultado, saida_v)
     os.makedirs(SAIDA, exist_ok=True)
     with open(os.path.join(SAIDA, "dados.json"), "w", encoding="utf-8") as f:
         json.dump(resultado, f, ensure_ascii=False, separators=(",", ":"))

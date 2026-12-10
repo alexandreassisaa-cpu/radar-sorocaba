@@ -36,15 +36,38 @@ Paginação: parâmetros `pag` (página, começa em 1) e `qtd` (itens por págin
 - Sessões, pautas e atas (PDF): `.../spl/sessoes.aspx` (filtro por tipo de documento é feito por formulário, sem endereço direto)
 - Legislação municipal: `https://sorocaba.camarasempapel.com.br/legislacao/`
 
+### Relatórios de presença (Arquivos Públicos da Câmara) — integrado em 10/12/2026
+
+- Pasta "Lista de presença dos Vereadores": https://www.camarasorocaba.sp.gov.br/arquivos_publicos.html?id=5e3f0d0305d7040f28b44772 (subpastas por ano e mês; um PDF para ordinárias e outro para extraordinárias).
+- PDFs com texto digital (FlateDecode, WinAnsi). Padrão: "Vereador", nome, e trios situação / data / nº da sessão.
+- 44 arquivos lidos (jan/2025 a out/2026), 4.350 registros. Situações encontradas: Presença (4.313) e Ausência Justificada (37).
+- Nomes nos relatórios ligados ao vereador pelo nome completo; duas grafias com erro de digitação ligadas por tabela revisada (`MAPA_NOMES` em `coletor/fontes_extras.py`).
+
+### Portal de Transparência — Emendas Parlamentares (scmweb) — integrado em 10/12/2026
+
+- Página: https://www.scmweb.com.br/processos/index.php?p289=&page=sobre&pg=transparencia_emendas
+- Exportação JSON oficial do próprio portal: `?pg=transparencia_emendas&p289=&page=emendas&ano=ANO&export=json&suppressHeaders=1`.
+- Campos: número, ano, tipo, parlamentar, partido, entidade, CNPJ, valor, empenhado, liquidado, pago, situação.
+- O número da emenda no portal é o número da Emenda à LOA (EMELOA) na API da Câmara, do ano anterior; usado para conferir o autor.
+
+### API do Portal da Transparência Municipal do TCE-SP — integrado em 10/12/2026
+
+- `https://transparencia.tce.sp.gov.br/api/json/despesas/sorocaba/{ano}/{mes}` — todas as despesas do município no mês; o Radar usa só o órgão "CÂMARA MUNICIPAL DE SOROCABA".
+- Eventos: Empenhado, Reforço, Anulação, Valor Liquidado, Valor Pago. Valores com vírgula decimal.
+
 ## Verificadas, ainda não integradas
 
 - Atas das sessões (PDF com texto digital, não escaneado): registram resultado de cada votação e quórum, não o voto de cada vereador. Ex.: ata da 68ª Sessão Ordinária de 29/10/2026.
-- Portal da Transparência da Câmara: http://leideacesso.etransparencia.com.br/sorocaba.camara.sp/TDAPortalClient.aspx?413 (link encontrado no site da Câmara; conteúdo ainda não analisado).
+- Portal da Transparência da Câmara: http://leideacesso.etransparencia.com.br/sorocaba.camara.sp/TDAPortalClient.aspx?413 — usado para conferir o total anual de despesas (bateu com o TCE). Tem também vencimentos, presença, despesas de gabinete e diárias; ainda não integrados.
 - Despesas de gabinete e Subsídios: páginas de arquivos públicos no site da Câmara (links no menu Transparência).
 
 ## Indicadas no plano, ainda não verificadas
 
-Portal de Emendas (scmweb), Prefeitura de Sorocaba, TCE-SP, TSE (dados abertos), PNCP, Diário Oficial do Município. Serão verificadas nas Fases 5 e 6, antes de qualquer uso.
+Prefeitura de Sorocaba (portal de transparência), TSE (dados abertos), PNCP, Diário Oficial do Município. Serão verificadas na Fase 6, antes de qualquer uso. A API do TCE-SP já traz as despesas de todos os órgãos do município e é a candidata principal para a Prefeitura.
+
+### Consulta ao vivo pelo site
+
+A API da Câmara permite consultas diretas do navegador (CORS liberado para o endereço do site, testado em 10/12/2026). O "Meu bairro" e a lista de projetos de lei do perfil consultam a API oficial na hora, com tempo limite e mensagem clara se ela não responder.
 
 ## Acesso a partir do exterior
 

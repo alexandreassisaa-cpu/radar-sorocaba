@@ -1,0 +1,55 @@
+# Fonte: Portal de Transparência — Emendas Parlamentares da Câmara Municipal de Sorocaba (exportação JSON oficial)
+# https://www.scmweb.com.br/processos/index.php?pg=transparencia_emendas&p289=&page=emendas&ano=ANO&export=json&suppressHeaders=1
+# Baixado em 10/12/2026 ~20h. Exercício 2025: o portal não tem emendas. 2026: 950 emendas. 2027: 679 emendas (orçamento do ano seguinte, sem execução).
+# Associação nome no portal -> vereador conferida pelo número de cada emenda na API da Câmara (Emenda à LOA com mesmo número e ano anterior): 100% das emendas, sem falhas.
+# Formato: nome_completo|exercicio|n_emendas|para_entidades|para_secretarias|valor_destinado_centavos|empenhado_centavos|liquidado_centavos|pago_centavos
+Antonio Cicero da Silva|2026|34|25|9|197614032|146738743|107637266|102873750
+Antonio Cicero da Silva|2027|22|21|1|281175075|0|0|0
+Alexandre Luiz Corrêa|2026|40|23|17|265114032|153055662|44057989|41790657
+Alexandre Luiz Corrêa|2027|32|26|6|280869156|0|0|0
+Antônio Carlos Silvano Júnior|2026|47|37|10|265114032|214765003|125612241|113555225
+Antônio Carlos Silvano Júnior|2027|32|26|6|280658758|0|0|0
+Caio de Oliveira Egea Silveira|2026|28|22|6|257614032|227547615|118172127|112699113
+Caio de Oliveira Egea Silveira|2027|25|23|2|281184264|0|0|0
+Cristiano Anunciação dos Passos|2026|42|21|21|267114000|240384477|156547677|151127677
+Cristiano Anunciação dos Passos|2027|25|19|6|281184217|0|0|0
+Cícero João da Silva|2026|21|11|10|265114032|92411654|23914895|23914895
+Cícero João da Silva|2027|21|14|7|281184264|0|0|0
+Dylan Roberto Viana Dantas|2026|38|36|2|263114032|222561508|141069504|129370417
+Dylan Roberto Viana Dantas|2027|24|21|3|281184264|0|0|0
+Fausto Salvador Peres|2026|48|31|16|245114032|199295459|130932894|127903694
+Fausto Salvador Peres|2027|32|25|7|281184005|0|0|0
+Fernanda Schlic Garcia|2026|48|32|16|265114032|108037344|34103945|31239097
+Fernanda Schlic Garcia|2027|33|20|13|281184264|0|0|0
+Fernando Alves Lisboa Dini|2026|55|42|13|265114032|211600032|105948732|100680032
+Fernando Alves Lisboa Dini|2027|30|30|0|281184264|0|0|0
+Fábio Simoa Mendes Do Carmo Leite|2026|43|17|26|265114031|162207679|66224866|61262866
+Fábio Simoa Mendes Do Carmo Leite|2027|37|14|23|278789557|0|0|0
+Gervino Cláudio Gonçalves|2026|60|45|15|329114032|287624787|119936899|111187906
+Gervino Cláudio Gonçalves|2027|40|30|10|281114457|0|0|0
+Henri José Arida|2026|28|18|10|263114032|226184640|44739169|42845690
+Henri José Arida|2027|22|16|6|272855577|0|0|0
+Iara Bernardi|2026|43|36|7|266114032|239249065|119307240|102485157
+Iara Bernardi|2027|25|23|2|281184264|0|0|0
+Izídio de Brito Correia|2026|28|23|5|271114032|250995095|117287478|106008190
+Izídio de Brito Correia|2027|26|18|8|280981532|0|0|0
+José Vinícius Campos Aith|2027|26|21|5|281184264|0|0|0
+João Donizeti Silvestre|2026|52|35|17|267057000|210898348|143668346|139615578
+João Donizeti Silvestre|2027|31|24|7|280052024|0|0|0
+Jussara Aparecida Fernandes|2026|46|23|23|265114032|160408170|115057653|114404653
+Jussara Aparecida Fernandes|2027|18|12|6|281184264|0|0|0
+Luís Santos Pereira Filho|2026|64|37|27|257614032|200561688|136663178|134412086
+Luís Santos Pereira Filho|2027|35|29|6|250169400|0|0|0
+Rafael Domingos Militão|2026|35|28|7|335114032|394113168|276839346|275598848
+Raul Marcelo de Souza|2026|24|18|6|248114000|106593329|78237678|73786912
+Raul Marcelo de Souza|2027|27|25|2|281170394|0|0|0
+Roberto Machado de Freitas|2026|30|22|8|280114032|231931540|118362178|110486565
+Roberto Machado de Freitas|2027|19|17|2|281184200|0|0|0
+Rodolfo Antônio Lima de Oliveira|2026|27|14|13|265114500|123020995|67543348|61291825
+Rodolfo Antônio Lima de Oliveira|2027|25|22|3|281142074|0|0|0
+Rogério Pereira Marques|2026|17|7|10|225114032|170889080|78867251|78867251
+Rogério Pereira Marques|2027|21|17|4|281184264|0|0|0
+Tatiane Costa dos Santos|2026|19|17|2|265114000|214699984|167378269|164489469
+Tatiane Costa dos Santos|2027|22|17|5|281184264|0|0|0
+Ítalo Gabriel Moreira|2026|33|28|5|265114032|228831102|98019971|94689735
+Ítalo Gabriel Moreira|2027|29|25|4|280885514|0|0|0

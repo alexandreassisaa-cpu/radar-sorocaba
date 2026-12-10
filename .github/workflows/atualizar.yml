@@ -41,11 +41,13 @@ jobs:
         run: python coletor/coletar.py
       - name: Validar (bloqueia publicação se algo estiver errado)
         run: python coletor/validar.py
+      - name: Embutir os dados validados na página
+        run: python coletor/gerar_site.py
       - name: Guardar dados validados no repositório (histórico)
         run: |
           git config user.name "radar-sorocaba-robo"
           git config user.email "robo@users.noreply.github.com"
-          git add site/dados
+          git add site/dados site/index.html
           git diff --cached --quiet || git commit -m "Dados atualizados em $(date -u +%Y-%m-%d)"
           git push
       - name: Guardar respostas originais da API (por 90 dias)

@@ -72,9 +72,19 @@ O filtro `ano` da API (e as listas da Câmara) usa o ano do número oficial do d
 
 Execução nº 48661775450 do workflow "Testar conexão com a Câmara", nos servidores do GitHub: `curl: (28) Connection timed out after 120002 milliseconds` na primeira consulta. Resultado: **falhou**. Consequência: o robô diário foi configurado para rodar num computador no Brasil e fica parado até esse computador ser registrado. O site foi publicado com os dados validados de 10/12/2026.
 
+## 8. Segunda etapa (10/12/2026, noite)
+
+- **Coleta repetida:** terceira coleta completa das proposições, idêntica à publicada nos 54 lotes.
+- **Autor principal:** 490 dos 23.381 registros (2,1%) têm outro autor principal. Conferido que total e tipos continuam iguais aos publicados.
+- **Presença:** 44 PDFs, 4.350 registros; todas as sessões com exatamente 25 nomes. Sessões com relatório: 2025 — 79 ordinárias (igual à lista oficial de sessões) e 19 de 21 extraordinárias; 2026 — 68 ordinárias e 8 extraordinárias (iguais à lista de sessões até outubro).
+- **Emendas:** todos os nomes do portal (2026 e 2027) ligados ao autor pela API, sem falha. 2026: 950 emendas, R$ 66.242.941,39 previstos, R$ 26.065.872,88 pagos. 2027: 679 emendas, R$ 69.852.585,80. Pago ≤ liquidado ≤ empenhado para todos.
+- **Despesas da Câmara:** empenhado líquido de 2025 no TCE = R$ 81.631.121,56; "Realizado" no portal da Câmara = R$ 81.631.122 (mesmo valor, arredondado). 2026: R$ 102,1 milhões até outubro (TCE) e R$ 103,3 milhões até 09/12 (portal da Câmara): coerente.
+- **Validação:** `validar.py` ganhou conferências de presença (25 nomes por sessão), emendas e despesas. Aprovou os dados reais; reprovou uma cópia em que um único registro de presença foi alterado.
+- **Site:** testado no Chrome sem interface, 390 px: sem rolagem lateral, sem erros de JavaScript; com a API da Câmara bloqueada, o Meu bairro e a lista de projetos mostram a mensagem de indisponibilidade (nada fica "carregando"). Sem JavaScript, aparece o resumo estático com números reais.
+
 ## Não verificado nesta fase
 
 - Robô diário: nunca executou uma coleta completa automática. Dos servidores do GitHub, a Câmara não responde (item 7); falta registrar um computador no Brasil.
 - `validar.py` foi executado com os dados reais desta prévia (aprovado) e com uma cópia adulterada em que um total caiu de 569 para 1 (reprovado, sem copiar nada para o site). `coletar.py` passou na verificação de sintaxe, mas não rodou com acesso à Câmara; a coleta real desta prévia foi feita no navegador, com o mesmo método (mesmos endpoints e paginação).
 - Lista de projetos de lei e arquivo de pedidos (`pedidos.json`): não incluídos na prévia; serão gerados pelo robô.
-- Valores financeiros: não há nesta fase.
+- `coletor/fontes_extras.py` (presença, emendas, TCE) foi testado com um PDF de teste no formato real, mas não rodou contra as fontes: os números publicados vieram da leitura feita no navegador, com o mesmo método. A primeira execução no runner do Brasil precisa ser acompanhada.
