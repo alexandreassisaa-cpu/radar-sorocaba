@@ -1,0 +1,27 @@
+# Teste rápido: os servidores do GitHub conseguem acessar a API da Câmara?
+# Não coleta tudo e não publica nada. Rode pelo botão "Run workflow" na aba Actions.
+name: Testar conexão com a Câmara
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Consultar a API pública da Câmara
+        run: |
+          UA="RadarSorocaba-coletor/1.0 (projeto independente de transparencia)"
+          for URL in \
+            "https://sorocaba.camarasempapel.com.br/api/publico/spl/partidos" \
+            "https://sorocaba.camarasempapel.com.br/api/publico/parlamentar/?qtd=1" \
+            "https://sorocaba.camarasempapel.com.br/api/publico/proposicao/?autorID=2457&ano=2026&qtd=1"
+          do
+            echo "== $URL"
+            curl -sS -A "$UA" -o resposta.json -w "HTTP %{http_code} em %{time_total}s\n" --max-time 120 "$URL" || echo "FALHOU"
+            head -c 300 resposta.json; echo
+          done
