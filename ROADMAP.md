@@ -1,0 +1,23 @@
+# ROADMAP.md — etapas
+
+| Fase | Situação |
+|---|---|
+| 1. Investigação | Concluída em 10/12/2026 (ver FONTES.md e LIMITACOES.md) |
+| 2. Primeira versão (vereadores, propostas, presença e votações disponíveis) | Concluída como prévia; falta publicar no GitHub Pages (Fase 8) |
+| 3. Classificação por conteúdo | A fazer |
+| 4. Meu bairro completo e pedidos repetidos | Busca simples por palavras já existe; falta normalizar logradouros e agrupar repetições |
+| 5. Transparência financeira da Câmara e emendas | A fazer: verificar fontes primeiro |
+| 6. Prefeitura | A fazer: verificar fontes primeiro |
+| 7. Auditoria | Conferência parcial feita na Fase 2 (AUDITORIA.md) |
+| 8. Publicação no GitHub Pages | Depende de você criar o repositório (README.md) |
+| 9. Automação | Robô e agendamento escritos; nunca executados no GitHub |
+| 10. Aperfeiçoamento | A fazer |
+
+## Pendências registradas
+
+- Pedir à Câmara (LAI): correção do detalhe de sessão (erro 500), publicação de presença e votos nominais, e por que a lista pública por autor não mostra 13 documentos que a API inclui (AUDITORIA.md, seção 2).
+- Datas de início e fim do exercício de cada vereador (suplências e licenças).
+- Filtro por mês na página do vereador.
+- Imagem institucional para o link compartilhado no WhatsApp (og:image).
+- Canal de correções (GitHub Issues, depois de criado o repositório).
+- Verificar o domínio radarsorocaba.com.br (sem comprar nada sem autorização).

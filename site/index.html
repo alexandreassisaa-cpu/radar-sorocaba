@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Sorocaba</title>
+<meta name="claude:search" content="Radar Sorocaba: site independente de transparência que mostra, com dados oficiais da Câmara Municipal, o que cada vereador de Sorocaba apresentou desde 2025. Tem página por vereador, busca de pedidos por rua ou bairro, explicações em linguagem simples e link para a fonte oficial em cada número. Fundo branco, azul-marinho, menu inferior para celular.">
+<meta name="description" content="Os fatos. Os números. As fontes. Dados oficiais sobre os vereadores de Sorocaba, organizados em linguagem simples.">
+<meta property="og:title" content="Radar Sorocaba">
+<meta property="og:description" content="Dados oficiais sobre os vereadores de Sorocaba, com a fonte de cada número. A informação é pública. A conclusão é sua.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE civic, calm, plain words; nothing to sell, no verdicts
+   IDEA a radar screen: the city seen from above, each number a signal you can trace back to its source
+   PICTURE the radar mark in the header and the home's grid of counted signals, each with its source line
+   COLOUR white ground, navy #0b2545 ink and bars, light blue #e3eefb fields, soft grey #f3f5f8 panels, amber only for "dado indisponível"
+   TYPE Atkinson Hyperlegible for everything (made for low-vision readers)
+   LAYOUT phone first: header, one view at a time, fixed bottom menu; laptop: same views at max 1080px, cards in two columns */
+:root{color-scheme:light;--bg:#fff;--ink:#0f1a2a;--navy:#0b2545;--blue:#1f5fa8;--sky:#e3eefb;--grey:#f3f5f8;--line:#dde3ea;--soft:#556173;--amber:#fff3c4;--amberline:#d9b93f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw)}
+h1,h2,h3,h4{line-height:1.12;margin:0;color:var(--navy)}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.marca b{font-size:21px;letter-spacing:.04em}
+.marca small{display:block;font-size:13px;color:#c9d6ea;letter-spacing:0}
+.top .upd{margin-left:auto;font-size:13px;color:#c9d6ea;text-align:right}
+@media(max-width:480px){.top .upd{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Radar Sorocaba, início">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#8fb6e6" stroke-width="2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#8fb6e6" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="none" stroke="#8fb6e6" stroke-width="2"/><path d="M20 20 L36 12 A18 18 0 0 1 38 20 Z" fill="#8fb6e6" opacity=".55"/><circle cx="29" cy="14" r="2.6" fill="#fff"/></svg>
+      <span><b>RADAR SOROCABA</b><small>Os fatos. Os números. As fontes.</small></span>
+    </a>
+    <span class="upd" id="upd">Atualizando…</span>
+  </div>
+</header>
+
+<style>
+.view{display:none;padding-top:22px;padding-bottom:30px}
+.view.on{display:block}
+.view h1{font-size:clamp(28px,6vw,40px);text-wrap:balance;margin-bottom:8px}
+.lead{font-size:18px;max-width:62ch;margin:6px 0 14px}
+.per{color:var(--soft);font-size:15px;margin:0 0 14px}
+.box{background:var(--grey);border-radius:14px;padding:14px 16px;margin:14px 0}
+.indisp{background:var(--amber);border:1px solid var(--amberline);border-radius:14px;padding:14px 16px;margin:14px 0}
+.indisp h3,.box h3{font-size:18px;margin-bottom:4px}
+.indisp p,.box p{margin:4px 0}
+.selo{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;background:#fff;border:1px solid var(--amberline);color:#6b5400;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--navy);border:0;border-radius:12px;padding:11px 16px;min-height:46px;text-decoration:none;cursor:pointer}
+.btn.claro{background:var(--sky);color:var(--navy)}
+input[type=search]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid #8f9aaa;border-radius:12px;min-height:48px;background:#fff}
+.seg{display:inline-flex;border:1.5px solid var(--navy);border-radius:12px;overflow:hidden}
+.seg button{font:inherit;font-size:16px;background:#fff;color:var(--navy);border:0;padding:10px 16px;min-height:44px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--navy)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:700}
+.vazio{color:var(--soft)}
+</style>
+
+<!-- INÍCIO -->
+<style>
+.busca-ini{display:flex;gap:8px;margin:6px 0 18px}
+.busca-ini input{flex:1}
+.sinais{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.sinal{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:4px}
+.sinal .rot{font-weight:700;color:var(--navy);font-size:17px}
+.sinal .of{font-size:14px;color:var(--soft)}
+.sinal .big{font-size:clamp(30px,8vw,40px);font-weight:700;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+.sinal .big a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+.sinal .exp{font-size:15px;margin:0}
+.sinal .fonte{font-size:14px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.sinal.nd .big{font-size:22px;color:#6b5400}
+.sinal.nd{background:#fffbea;border-color:var(--amberline)}
+.perg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:10px 0 0}
+.perg a{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--sky);color:var(--navy);text-decoration:none;font-weight:700;border-radius:12px;padding:12px 14px;min-height:52px}
+.perg a span{font-weight:400;font-size:13px;color:var(--soft);white-space:nowrap}
+h2.sec{font-size:22px;margin:26px 0 8px}
+.inst{font-size:15px;color:var(--soft);margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+<section class="view wrap" id="v-inicio" aria-labelledby="t-ini">
+  <h1 id="t-ini">O que os vereadores de Sorocaba apresentaram</h1>
+  <p class="lead">Dados oficiais da Câmara Municipal, em palavras simples. Toque em um número para ver de onde ele vem.</p>
+  <form class="busca-ini" id="f-ini" role="search">
+    <label for="q-ini" class="sr">Pesquisar</label>
+    <input id="q-ini" type="search" placeholder="Nome do vereador, rua ou bairro" autocomplete="off">
+    <button class="btn" type="submit">Buscar</button>
+  </form>
+  <p class="per" id="per-ini"></p>
+  <div class="sinais" id="sinais"><p class="vazio">Carregando dados oficiais…</p></div>
+  <h2 class="sec">Perguntas que você pode fazer</h2>
+  <div class="perg" id="perg"></div>
+  <p class="inst">O Radar Sorocaba é uma iniciativa independente, sem vínculo com a Câmara Municipal ou a Prefeitura. Não defendemos partidos, não recomendamos candidatos e não emitimos opiniões. <strong>A informação é pública. A conclusão é sua.</strong></p>
+</section>
+
+<!-- VEREADORES -->
+<style>
+.ferr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 16px}
+.ferr input{flex:1 1 220px;width:auto}
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.vc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.vc h3{font-size:21px}
+.vc h3 a{color:var(--navy);text-decoration:none}
+.sub{color:var(--soft);font-size:15px;margin:2px 0 10px}
+.tag{display:inline-block;background:var(--grey);border-radius:6px;padding:1px 7px;font-size:14px;color:#384252;margin:2px 4px 0 0}
+.lin{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lin li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.lin small{display:block;color:var(--soft);font-size:13px}
+.n{font-size:22px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;min-width:44px;padding:2px 4px;border-radius:6px}
+a.n{text-decoration:none}
+a.n:hover{background:var(--sky)}
+.n.z{color:var(--soft);font-weight:400}
+.vc .abrir{margin-top:12px}
+</style>
+<section class="view wrap" id="v-vereadores" aria-labelledby="t-ver">
+  <h1 id="t-ver">Vereadores</h1>
+  <p class="lead">Todos os vereadores do mandato 2025–2028, em ordem alfabética. Os números são as propostas que a Câmara liga a cada um (como autor, coautor ou signatário) no ano escolhido.</p>
+  <div class="ferr">
+    <label for="q-ver" class="sr">Buscar vereador ou partido</label>
+    <input id="q-ver" type="search" placeholder="Buscar nome ou partido" autocomplete="off">
+    <div class="seg" role="group" aria-label="Ano"><button type="button" data-ano="2025" aria-pressed="false">2025</button><button type="button" data-ano="2026" aria-pressed="true">2026</button></div>
+  </div>
+  <div class="lista" id="lista"></div>
+</section>
+
+<!-- PERFIL -->
+<style>
+.ficha{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 18px;margin:8px 0 6px;font-size:16px}
+@media(min-width:700px){.ficha{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ficha div span{color:var(--soft)}
+.tab{width:100%;border-collapse:collapse;margin:8px 0}
+.tab th,.tab td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.tab th{font-size:14px;color:var(--soft);font-weight:400}
+.tab td.c,.tab th.c{text-align:right;width:4.6em}
+.tab td small{display:block;color:var(--soft);font-size:13px}
+.tab tr.tot td{font-weight:700;border-bottom:2px solid var(--navy)}
+.proj{list-style:none;margin:8px 0;padding:0}
+.proj li{border-bottom:1px solid var(--line);padding:10px 0}
+.proj .q{font-size:14px;color:var(--soft)}
+.pf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pf input{flex:1 1 200px;width:auto}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+</style>
+<section class="view wrap" id="v-perfil" aria-live="polite"></section>
+
+<!-- MEU BAIRRO -->
+<style>
+.res{list-style:none;margin:12px 0;padding:0}
+.res li{border-bottom:1px solid var(--line);padding:12px 0}
+.res .q{font-size:14px;color:var(--soft)}
+</style>
+<section class="view wrap" id="v-bairro" aria-labelledby="t-bai">
+  <h1 id="t-bai">Meu bairro</h1>
+  <p class="lead">Veja os pedidos de melhorias que os vereadores fizeram para uma rua, bairro, praça ou escola.</p>
+  <form id="f-bai" role="search" class="busca-ini">
+    <label for="q-bai" class="sr">Rua, bairro ou local</label>
+    <input id="q-bai" type="search" placeholder="Ex.: Jardim Gutierres, Rua Minas Gerais, iluminação" autocomplete="off">
+    <button class="btn" type="submit">Buscar</button>
+  </form>
+  <div class="box"><p><strong>Versão inicial.</strong> A busca procura as palavras digitadas no texto oficial de cada pedido (Indicação), sem diferenciar acentos. Ainda não corrige abreviações (como “R.” para “Rua”) nem separa pedidos de um endereço dos pedidos para o bairro inteiro.</p><p>Um pedido registrado não quer dizer que o serviço foi feito, nem que deixou de ser feito. A resposta da Prefeitura ainda não aparece aqui.</p></div>
+  <p class="per" id="per-bai"></p>
+  <div id="r-bai"></div>
+</section>
+
+<!-- VOTAÇÕES -->
+<section class="view wrap" id="v-votacoes" aria-labelledby="t-vot">
+  <h1 id="t-vot">Votações</h1>
+  <p class="lead">Como cada vereador votou em cada projeto.</p>
+  <div class="indisp"><span class="selo">Dado indisponível</span>
+    <h3>A Câmara não publica o voto de cada vereador</h3>
+    <p>Procuramos nos dados abertos, nas sessões e nas atas. Nenhum desses lugares informa como cada vereador votou. As atas registram só o resultado (aprovado, rejeitado, retirado).</p>
+    <p>Por isso o Radar não mostra votos individuais. Não vamos deduzir votos a partir de outras informações.</p>
+    <p><a href="https://sorocaba.camarasempapel.com.br/spl/sessoes.aspx">Ver sessões, pautas e atas na Câmara</a></p>
+  </div>
+  <div class="indisp"><span class="selo">Dado indisponível</span>
+    <h3>Presença nas sessões</h3>
+    <p>A Câmara tem um campo para a presença de cada vereador, mas ele está vazio para todos. Os arquivos de “Presença em Plenário” também não estão anexados às sessões. A falta de registro não quer dizer que o vereador faltou.</p>
+  </div>
+  <h2 class="sec">Sessões realizadas</h2>
+  <div class="sinais" id="sess"></div>
+</section>
+
+<!-- MAIS -->
+<style>
+.mais details{border-bottom:1px solid var(--line)}
+.mais summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:18px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mais summary span{font-weight:400;font-size:13px;color:#6b5400;background:var(--amber);border-radius:6px;padding:1px 7px}
+.mais details>div{padding:0 0 14px}
+.mais ul{padding-left:20px;margin:6px 0}
+.mais li{margin:4px 0}
+</style>
+<section class="view wrap mais" id="v-mais" aria-labelledby="t-mais">
+  <h1 id="t-mais">Mais</h1>
+  <p class="lead">Dinheiro público, como o Radar funciona e as fontes oficiais.</p>
+  <details id="custo"><summary>Quanto custa a Câmara? <span>Em preparação</span></summary><div>
+    <p>Ainda não integramos as despesas da Câmara. Enquanto isso, os dados oficiais estão nestes endereços da própria Câmara:</p>
+    <ul><li><a href="http://leideacesso.etransparencia.com.br/sorocaba.camara.sp/TDAPortalClient.aspx?413">Portal da Transparência da Câmara</a></li><li><a href="http://www.camarasorocaba.sp.gov.br/arquivos_publicos.html?id=5e3f0dc905d7040f28b44e0e">Despesas de gabinete</a></li><li><a href="https://www.camarasorocaba.sp.gov.br/arquivos_publicos.html?id=5e3f0d0305d7040f28b4477b">Subsídio e remuneração</a></li></ul>
+  </div></details>
+  <details id="dinheiro"><summary>Para onde vai o dinheiro público? <span>Em preparação</span></summary><div><p>Receitas, despesas, contratos e fornecedores da Prefeitura serão integrados numa próxima fase. Nenhum número é mostrado antes de ser coletado e conferido.</p></div></details>
+  <details id="emendas"><summary>Emendas parlamentares <span>Em preparação</span></summary><div><p>O valor destinado por cada emenda, a entidade que recebeu e o que já foi pago ainda não estão integrados. Na página de cada vereador aparece só a quantidade de emendas ao orçamento que ele apresentou.</p></div></details>
+  <details id="contratos"><summary>Contratos e fornecedores <span>Em preparação</span></summary><div><p>Será integrado a partir do Portal Nacional de Contratações Públicas e dos portais da Prefeitura e da Câmara.</p></div></details>
+  <details id="metodologia"><summary>Como calculamos os números</summary><div>
+    <ul>
+      <li><strong>Período:</strong> documentos de 2025 e 2026, separados pelo ano que aparece no número oficial (por exemplo, Indicação nº 5630/<strong>2026</strong>), como faz a própria Câmara. Em 0,7% dos casos o documento foi apresentado em outro ano (por exemplo, um ofício nº 167/2025 apresentado em junho de 2026).</li>
+      <li><strong>Quem conta:</strong> cada proposta entra para todos os vereadores que a Câmara liga a ela: autor, coautor ou signatário. Isso inclui, por exemplo, projetos assinados pela Mesa Diretora e pedidos de CPI assinados por vários vereadores.</li>
+      <li><strong>Totais da página inicial:</strong> cada proposta conta uma vez só, mesmo que tenha vários autores.</li>
+      <li><strong>Grupos:</strong> nesta versão, cada proposta entra num grupo pelo seu tipo oficial (tabela abaixo). Na próxima fase, o conteúdo também será considerado; por exemplo, um projeto de lei que cria uma data comemorativa poderá aparecer como homenagem, sem perder o tipo oficial.</li>
+      <li><strong>Ordem:</strong> vereadores sempre em ordem alfabética. O Radar não dá notas e não faz rankings. A quantidade de documentos não mede a qualidade do trabalho.</li>
+      <li><strong>Dados ausentes:</strong> aparecem como “dado indisponível”, nunca como zero.</li>
+    </ul>
+    <table class="tab"><thead><tr><th>Grupo no Radar</th><th>Tipos oficiais incluídos</th></tr></thead><tbody id="regras"></tbody></table>
+  </div></details>
+  <details id="fontes"><summary>Fontes oficiais</summary><div>
+    <ul>
+      <li><a href="https://sorocaba.camarasempapel.com.br/spl/dados-abertos.aspx">Dados abertos da Câmara Municipal (sistema Câmara sem Papel)</a>: vereadores, comissões, propostas e sessões. É a única fonte usada nesta versão.</li>
+      <li><a href="https://sorocaba.camarasempapel.com.br/spl/sessoes.aspx">Sessões plenárias, pautas e atas</a></li>
+      <li><a href="https://sorocaba.camarasempapel.com.br/legislacao/">Legislação municipal</a></li>
+      <li><a href="https://www.camarasorocaba.sp.gov.br/">Site institucional da Câmara</a></li>
+    </ul>
+  </div></details>
+  <details id="sobre"><summary>Sobre o Radar Sorocaba</summary><div><p>O Radar Sorocaba é uma iniciativa independente que organiza informações públicas para facilitar o acompanhamento das atividades dos vereadores, das decisões municipais e do uso do dinheiro público.</p><p>Não defendemos partidos, não recomendamos candidatos e não emitimos opiniões políticas. Apresentamos dados oficiais para que cada cidadão tire suas próprias conclusões. Não temos vínculo com a Câmara Municipal nem com a Prefeitura.</p></div></details>
+  <details id="imparcial"><summary>Política de imparcialidade</summary><div><ul><li>Mesmos critérios e mesmo formato para todos os vereadores.</li><li>Sem notas, medalhas, rankings ou classificação por ideologia.</li><li>Sem notícias, redes sociais ou boatos como fonte de números.</li><li>Não interpretamos intenções e não transformamos suspeitas em acusações.</li></ul></div></details>
+  <details id="correcoes"><summary>Política de correções</summary><div><p>Qualquer pessoa pode pedir a correção de uma informação. Toda correção relevante fica registrada no histórico do projeto, com data e motivo.</p></div></details>
+  <details id="privacidade"><summary>Política de privacidade</summary><div><p>O Radar não pede cadastro, não usa cookies de rastreamento e não coleta dados de quem visita. Publicamos só dados públicos e contatos institucionais; nunca CPF, RG, endereço residencial ou telefone particular.</p></div></details>
+  <details id="abertos"><summary>Dados abertos</summary><div><p>Todos os dados usados no site podem ser baixados em formato aberto (JSON):</p><ul><li><a href="dados/dados.json">dados.json</a>: vereadores, contagens por tipo e ano, projetos de lei e sessões.</li><li><a href="dados/pedidos.json">pedidos.json</a>: pedidos de melhorias (Indicações), com autores e data.</li></ul></div></details>
+  <details id="contato"><summary>Fale conosco</summary><div><p>O canal de contato e de pedidos de correção será aberto junto com a publicação do projeto no GitHub.</p></div></details>
+</section>
+
+<!-- MENU INFERIOR -->
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:720px}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;color:var(--soft);text-decoration:none;font-size:13px;min-height:60px}
+.nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav a[aria-current=page]{color:var(--navy);font-weight:700}
+.nav a[aria-current=page] svg{stroke-width:2.6}
+</style>
+<nav class="nav" aria-label="Menu principal">
+  <ul>
+    <li><a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Início</a></li>
+    <li><a href="#vereadores" data-v="vereadores"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.4-.2 4.4 1.3 5 4.3"/></svg>Vereadores</a></li>
+    <li><a href="#bairro" data-v="bairro"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Meu bairro</a></li>
+    <li><a href="#votacoes" data-v="votacoes"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 9V5h8v4"/><path d="m9.5 14 2 2 3.5-3.5"/></svg>Votações</a></li>
+    <li><a href="#mais" data-v="mais"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg>Mais</a></li>
+  </ul>
+</nav>
+
+<script>
+{
+const API='https://sorocaba.camarasempapel.com.br/api/publico/';
+const SPL='https://sorocaba.camarasempapel.com.br/spl/';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('pt-BR');
+const norm=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+/* Grupos em linguagem popular. Regra desta versão: pelo tipo oficial (sigla da Câmara). */
+const GRUPOS=[
+ {k:'A',nome:'Pedidos de melhorias',of:'Indicação',siglas:['IND'],exp:'Pedidos à Prefeitura de obras e serviços, como tapar buraco, pôr lombada ou trocar lâmpada. Pedir não quer dizer que foi feito.'},
+ {k:'B',nome:'Perguntas, cobranças e fiscalização',of:'Requerimento e CPI',siglas:['REQ','CPI'],exp:'Pedidos de explicações à Prefeitura ou a outros órgãos, convocações e investigações abertas pela Câmara.'},
+ {k:'C',nome:'Homenagens e decisões da Câmara',of:'Moção e Projeto de Decreto Legislativo',siglas:['MOC','PDL'],exp:'Moções de aplauso, apoio ou pesar, títulos de cidadão e outras decisões que não dependem do prefeito.'},
+ {k:'D',nome:'Propostas de lei',of:'Projeto de Lei Ordinária, Complementar e de Emenda à Lei Orgânica',siglas:['PLO','PLC','PELOM'],exp:'Propostas para criar, mudar ou revogar leis da cidade. Só viram lei se forem aprovadas e não vetadas.'},
+ {k:'O',nome:'Emendas ao orçamento',of:'Emenda à Lei Orçamentária Anual',siglas:['EMELOA'],exp:'Propostas de para onde vai parte do dinheiro do orçamento do ano seguinte. Apresentar não quer dizer que o dinheiro foi pago.'},
+ {k:'E',nome:'Outras atividades',of:'Emendas a projetos, Resoluções, Ofícios e outros',siglas:[],exp:'Mudanças em projetos de outros autores, regras internas da Câmara, ofícios e demais documentos.'}
+];
+const grupoDe=s=>{for(const g of GRUPOS)if(g.siglas.includes(s))return g.k;return 'E'};
+const G=k=>GRUPOS.find(g=>g.k===k);
+
+let D=null,PED=null,anoLista='2026',autorNome={};
+const $=id=>document.getElementById(id);
+
+function contar(tipos){const c={};for(const g of GRUPOS)c[g.k]=0;for(const s in tipos||{})c[grupoDe(s)]+=tipos[s];return c}
+const listaOficial=(autor,ano)=>`${SPL}consulta-producao.aspx?autor=${encodeURIComponent(autor)}&ano=${encodeURIComponent(ano)}`;
+
+/* ---------- INÍCIO ---------- */
+function inicio(){
+  const R=D.resumo,anos=Object.keys(R).sort();
+  const soma=f=>anos.reduce((t,a)=>t+f(a),0);
+  const porGrupo=k=>soma(a=>Object.entries(R[a].tipos).filter(([s])=>grupoDe(s)===k).reduce((t,[,n])=>t+n,0));
+  const emEx=D.vereadores.filter(v=>v.situacao==='ATIVO').length;
+  const sess=D.sessoes_resumo;
+  const nSess=Object.values(sess).reduce((t,o)=>t+Object.values(o).reduce((x,y)=>x+y,0),0);
+  $('per-ini').textContent=`Período: 1º/1/2025 a ${D.ate}. Última atualização: ${D.coletado}.`;
+  const card=(rot,of,num,exp,fonte,cls='')=>`<div class="sinal ${cls}"><span class="rot">${rot}</span>${of?`<span class="of">${of}</span>`:''}<span class="big">${num}</span><p class="exp">${exp}</p><span class="fonte">${fonte}</span></div>`;
+  const ver='<a href="#vereadores">Ver por vereador</a>';
+  const totCam=(k)=>{const t=anos.map(a=>{const o=D.camara_total[a]||{};return Object.entries(o).filter(([s])=>grupoDe(s)===k).map(([s,n])=>`<a href="${SPL}consulta-producao.aspx?tipo=${D.tipo_id[s]}&amp;ano_proposicao=${a}">${esc(s)} ${a}: ${fmt(n)}</a>`).join(' · ')}).filter(Boolean).join(' · ');return t?`<br>Total da Câmara, todos os autores (inclui Prefeitura e comissões): ${t}`:''};
+  const h=[
+    card('Vereadores em exercício','',`<a href="#vereadores">${fmt(emEx)}</a>`,`De ${fmt(D.vereadores.length)} nomes da legislatura 2025–2028 na lista oficial (inclui licenciados e quem deixou o cargo).`,`Fonte: <a href="${API}parlamentar/?qtd=20">lista oficial de vereadores</a>`),
+    card('Propostas apresentadas por vereadores','Todos os tipos',`<a href="#vereadores">${fmt(soma(a=>R[a].total))}</a>`,'Cada proposta conta uma vez, mesmo com vários autores.',`${ver}. Período: 2025 a ${D.ate}.`),
+    card('Sessões realizadas','Ordinárias, extraordinárias e solenes',`<a href="#votacoes">${fmt(nSess)}</a>`,`Sessões com data até ${D.ate}.`,`Fonte: <a href="${SPL}sessoes.aspx">sessões plenárias na Câmara</a>`),
+    card('Votações registradas','Voto de cada vereador','Dado indisponível','A Câmara não publica como cada vereador votou.','<a href="#votacoes">Entenda</a>','nd'),
+    ...['A','B','C','D','O'].map(k=>{const g=G(k);return card(g.nome,g.of,`<a href="#vereadores">${fmt(porGrupo(k))}</a>`,g.exp,`${ver}.${totCam(k)}`)}),
+    card('Gastos públicos','Câmara e Prefeitura','Ainda não integrado','Será incluído em uma próxima fase, depois de coletado e conferido.','<a href="#custo" data-abre="custo">Ver fontes oficiais</a>','nd'),
+    card('Emendas parlamentares pagas','Valor e entidade beneficiada','Ainda não integrado','Valores destinados e pagos ainda não foram coletados.','<a href="#emendas" data-abre="emendas">Saiba mais</a>','nd')
+  ];
+  $('sinais').innerHTML=h.join('');
+  const P=[['O que meu vereador fez?','#vereadores',''],['Como meu vereador votou?','#votacoes','dado indisponível'],['O que foi pedido para meu bairro?','#bairro',''],['Quais problemas aparecem repetidamente?','#bairro','em preparação'],['Quanto custa a Câmara?','#custo','em preparação'],['Para onde vai o dinheiro público?','#dinheiro','em preparação'],['Quem recebeu emendas parlamentares?','#emendas','em preparação'],['Quais projetos estão sendo votados?',SPL+'sessoes.aspx','pauta na Câmara'],['Quais projetos viraram lei?','https://sorocaba.camarasempapel.com.br/legislacao/','leis na Câmara']];
+  $('perg').innerHTML=P.map(([t,h,s])=>`<a href="${esc(h)}"${/^#(custo|dinheiro|emendas)$/.test(h)?` data-abre="${h.slice(1)}"`:''}>${esc(t)}${s?`<span>${esc(s)}</span>`:''}</a>`).join('');
+}
+
+/* ---------- VEREADORES ---------- */
+function situ(v){const t=[];if(v.situacao==='LICENCIADO')t.push('Licenciado(a)');else if(v.situacao!=='ATIVO')t.push('Fora do cargo');if(v.mesa&&v.mesa!=='não participa')t.push(esc(v.mesa)+' da Câmara');return t.map(x=>`<span class="tag">${x}</span>`).join('')}
+function lista(){
+  const q=norm($('q-ver').value.trim());
+  const vs=D.vereadores.filter(v=>!q||norm(v.nome+' '+v.nomeCompleto+' '+v.partido).includes(q));
+  $('lista').innerHTML=vs.length?vs.map(v=>{const a=v.anos[anoLista];const c=contar(a&&a.tipos);const url=listaOficial(v.autorID,anoLista);
+    const lin=['A','B','C','D'].map(k=>`<li><span>${esc(G(k).nome)}<small>${esc(G(k).of)}</small></span>${!a?'<span class="n z">—</span>':c[k]?`<a class="n" href="${url}" aria-label="${fmt(c[k])}, ver lista oficial">${fmt(c[k])}</a>`:'<span class="n z">0</span>'}</li>`).join('');
+    return `<article class="vc"><h3><a href="#v-${v.id}">${esc(v.nome)}</a></h3><p class="sub">${esc(v.partido)} ${situ(v)}</p><ul class="lin">${lin}</ul><a class="btn claro abrir" href="#v-${v.id}">Ver tudo de ${esc(v.nome.split(' ')[0])}</a></article>`}).join(''):'<p class="vazio">Nenhum vereador encontrado.</p>';
+}
+
+/* ---------- PERFIL ---------- */
+function perfil(id){
+  const v=D.vereadores.find(x=>String(x.id)===String(id));
+  if(!v){$('v-perfil').innerHTML='<h1>Vereador não encontrado</h1><p><a href="#vereadores">Voltar à lista</a></p>';return}
+  const anos=Object.keys(v.anos).sort();
+  const pageUrl=location.href.split('#')[0]+'#v-'+v.id;
+  const zap='https://wa.me/?text='+encodeURIComponent(`Radar Sorocaba: o que ${v.nome} apresentou na Câmara de Sorocaba, com dados oficiais. ${pageUrl}`);
+  const cs=anos.map(a=>contar(v.anos[a].tipos));
+  const rows=GRUPOS.map(g=>`<tr><td>${esc(g.nome)}<small>${esc(g.of)}</small></td>${anos.map((a,i)=>`<td class="c">${cs[i][g.k]?`<a class="n" href="${listaOficial(v.autorID,a)}">${fmt(cs[i][g.k])}</a>`:'<span class="n z">0</span>'}</td>`).join('')}</tr>`).join('')
+    +`<tr class="tot"><td>Total de propostas</td>${anos.map(a=>`<td class="c"><a class="n" href="${listaOficial(v.autorID,a)}">${fmt(v.anos[a].total)}</a></td>`).join('')}</tr>`;
+  const exatos=anos.map(a=>Object.entries(v.anos[a].tipos).sort().map(([s,n])=>`<li>${a} · ${esc(s)}: <a href="${API}proposicao/?autorID=${encodeURIComponent(v.autorID)}&amp;ano=${a}&amp;sigla=${encodeURIComponent(s)}&amp;qtd=1">${fmt(n)}</a></li>`).join('')).join('');
+  const com=v.comissoes.length?`<ul>${v.comissoes.map(([n,c])=>`<li>${esc(n)}${c&&!/membro/i.test(c)?` <strong>(${esc(c)})</strong>`:''}</li>`).join('')}</ul>`:'<p class="vazio">A Câmara não informa comissões para este nome.</p>';
+  $('v-perfil').innerHTML=`
+    <p><a href="#vereadores">← Todos os vereadores</a></p>
+    <h1>${esc(v.nome)}</h1>
+    <p class="sub">${esc(v.partido)} ${situ(v)}</p>
+    <div class="ficha">
+      <div><span>Nome completo:</span> ${esc(v.nomeCompleto)}</div>
+      <div><span>Mandato:</span> 2025–2028 (legislatura ${esc(v.legislatura)})</div>
+      <div><span>Contato do gabinete:</span> ${v.telefone?esc(v.telefone):'não informado pela Câmara'}${v.gabinete?` · gabinete ${esc(v.gabinete)}`:''}</div>
+      <div><span>Fonte:</span> <a href="${API}parlamentar/?parlamentarID=${encodeURIComponent(v.id)}&amp;detalhes=true">ficha oficial na API da Câmara</a></div>
+    </div>
+    <div class="acoes"><a class="btn" href="${esc(zap)}">Compartilhar no WhatsApp</a></div>
+    <h2 class="sec">Propostas apresentadas</h2>
+    <p class="per">Separadas pelo ano do número oficial do documento. ${anos.includes('2026')?`2026 vai até ${D.ate}.`:''} Cada número abre a lista oficial do ano na Câmara; ela pode mostrar de 1 a 3 itens a menos (pedidos de CPI e relatórios de comissão que a lista pública não exibe).</p>
+    <table class="tab"><thead><tr><th>Tipo de atividade</th>${anos.map(a=>`<th class="c">${a}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+    <details><summary style="cursor:pointer;color:var(--blue);min-height:44px;display:flex;align-items:center">Conferir cada número por tipo oficial</summary><p class="per">Cada link abre a consulta oficial da Câmara filtrada por tipo; o campo "total", no começo da resposta, é o número mostrado aqui.</p><ul>${exatos}</ul></details>
+    <div class="indisp"><span class="selo">Dado indisponível</span><h3>Presença e votos</h3><p>A Câmara ainda não publica a presença nem os votos de cada vereador. A falta de registro não quer dizer que o vereador faltou.</p></div>
+    <h2 class="sec">Propostas de lei</h2>
+    <div class="pf"><label for="q-pl" class="sr">Filtrar projetos</label><input id="q-pl" type="search" placeholder="Filtrar por assunto"><div class="seg" role="group" aria-label="Ano dos projetos">${['todos',...anos].map(a=>`<button type="button" data-pa="${a}" aria-pressed="${a==='todos'}">${a==='todos'?'Todos':a}</button>`).join('')}</div></div>
+    <p class="per" style="margin-top:8px">“Finalizado” quer dizer que o processo terminou: pode ter sido aprovado, rejeitado, retirado ou arquivado. Abra o projeto para ver o que aconteceu.</p>
+    <ul class="proj" id="pl"></ul>
+    <h2 class="sec">Comissões de que participa hoje</h2>
+    <p class="per">Comissões são grupos de vereadores que analisam os projetos por assunto antes da votação.</p>${com}
+    <h2 class="sec">Ainda não integrado</h2>
+    <p class="vazio">Votos recebidos na eleição, remuneração, despesas de gabinete, assessores e emendas pagas serão incluídos em próximas fases, a partir de fontes oficiais.</p>`;
+  let pa='todos';
+  const drawPL=()=>{if(!Array.isArray(v.projetos)){$('pl').innerHTML=`<li class="vazio">A lista de propostas de lei ainda não foi incluída nesta versão do Radar. Veja na Câmara: ${anos.map(a=>`<a href="${listaOficial(v.autorID,a)}">propostas de ${a}</a>`).join(' · ')}.</li>`;return}
+    const q=norm($('q-pl').value.trim());const ps=v.projetos.filter(p=>(pa==='todos'||String(p.a)===pa)&&(!q||norm(p.as).includes(q))).sort((a,b)=>b.id-a.id);
+    $('pl').innerHTML=ps.length?ps.map(p=>`<li><a href="${SPL}processo.aspx?id=${encodeURIComponent(p.id)}">${esc(p.t)} nº ${esc(p.n)}/${esc(p.a)}</a><br>${esc(p.as)}<br><span class="q">Apresentado em ${esc(p.d)} · Situação na Câmara: ${esc(p.sit||'não informada')}</span></li>`).join(''):'<li class="vazio">Nenhuma proposta de lei neste filtro.</li>'};
+  $('q-pl').addEventListener('input',drawPL);
+  $('v-perfil').querySelectorAll('[data-pa]').forEach(b=>b.addEventListener('click',()=>{pa=b.dataset.pa;$('v-perfil').querySelectorAll('[data-pa]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawPL()}));
+  drawPL();
+  document.title=`${v.nome} · Radar Sorocaba`;
+}
+
+/* ---------- MEU BAIRRO ---------- */
+async function carregarPedidos(){
+  if(PED)return PED;
+  $('per-bai').textContent='Carregando pedidos oficiais…';
+  const r=await fetch('dados/pedidos.json');if(!r.ok)throw new Error('sem-pedidos');
+  PED=(await r.json()).map(p=>({id:p[0],autores:p[1],n:p[2],a:p[3],d:p[4],as:p[5],sit:p[6],k:norm(p[5])}));
+  $('per-bai').textContent=`${fmt(PED.length)} pedidos de melhorias de 1º/1/2025 a ${D.ate}.`;
+  return PED;
+}
+async function buscarBairro(q){
+  try{await carregarPedidos()}catch(e){$('per-bai').textContent='';$('r-bai').innerHTML='<div class="indisp"><span class="selo">Em preparação</span><p>A lista de pedidos ainda não foi carregada nesta versão do Radar. Ela será gerada pela primeira coleta automática. Enquanto isso, os pedidos de cada vereador estão na lista oficial da Câmara, a partir da página de cada vereador.</p></div>';return}
+  const termos=norm(q).split(/\s+/).filter(t=>t.length>1);
+  if(!termos.length){$('r-bai').innerHTML='';return}
+  const hits=PED.filter(p=>termos.every(t=>p.k.includes(t))).sort((a,b)=>b.id-a.id);
+  const mostra=hits.slice(0,100);
+  $('r-bai').innerHTML=`<p><strong>${fmt(hits.length)}</strong> pedido(s) com ${termos.map(t=>`“${esc(t)}”`).join(' e ')}${hits.length>100?'. Mostrando os 100 mais recentes; digite mais palavras para refinar.':'.'}</p><ul class="res">${mostra.map(p=>`<li>${esc(p.as)}<br><span class="q">Pedido por ${p.autores.map(a=>esc(autorNome[a]||'autor '+a)).join(', ')} · ${esc(p.d)} · Indicação nº ${esc(p.n)}/${esc(p.a)} · Situação: ${esc(p.sit||'não informada')}</span><br><a href="${SPL}processo.aspx?id=${encodeURIComponent(p.id)}">Ver documento oficial</a></li>`).join('')}</ul>`;
+}
+
+/* ---------- VOTAÇÕES / SESSÕES ---------- */
+function sessoes(){
+  const S=D.sessoes_resumo;
+  $('sess').innerHTML=Object.keys(S).sort().map(a=>`<div class="sinal"><span class="rot">${a}${a==='2026'?` (até ${D.ate})`:''}</span>${Object.entries(S[a]).map(([t,n])=>`<span>${esc(t)}: <strong>${fmt(n)}</strong></span>`).join('')}<span class="fonte">Fonte: <a href="${SPL}sessoes.aspx">sessões plenárias na Câmara</a></span></div>`).join('');
+}
+
+/* ---------- ROTAS ---------- */
+const VIEWS=['inicio','vereadores','perfil','bairro','votacoes','mais'];
+function rota(){
+  let h=location.hash.slice(1)||'inicio',alvo=h,abre=null;
+  if(/^v-\d+$/.test(h))alvo='perfil';
+  if(['custo','dinheiro','emendas','contratos','metodologia','fontes','sobre','imparcial','correcoes','privacidade','abertos','contato'].includes(h)){alvo='mais';abre=h}
+  if(!VIEWS.includes(alvo))alvo='inicio';
+  for(const v of VIEWS)$('v-'+v).classList.toggle('on',v===alvo);
+  const nav=alvo==='perfil'?'vereadores':alvo;
+  document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(alvo!=='perfil')document.title='Radar Sorocaba';
+  if(!D)return;
+  if(alvo==='perfil')perfil(h.slice(2));
+  if(abre){const d=$(abre);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),0)}}else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',rota);
+
+$('f-ini').addEventListener('submit',e=>{e.preventDefault();const q=$('q-ini').value.trim();if(!q)return;
+  const nq=norm(q);const ver=D&&D.vereadores.some(v=>norm(v.nome+' '+v.nomeCompleto+' '+v.partido).includes(nq));
+  if(ver){$('q-ver').value=q;location.hash='vereadores';lista()}else{$('q-bai').value=q;location.hash='bairro';buscarBairro(q)}});
+$('f-bai').addEventListener('submit',e=>{e.preventDefault();buscarBairro($('q-bai').value)});
+$('q-ver').addEventListener('input',()=>D&&lista());
+document.querySelectorAll('#v-vereadores [data-ano]').forEach(b=>b.addEventListener('click',()=>{anoLista=b.dataset.ano;document.querySelectorAll('#v-vereadores [data-ano]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));lista()}));
+
+$('regras').innerHTML=GRUPOS.map(g=>`<tr><td>${esc(g.nome)}</td><td>${esc(g.of)}${g.siglas.length?` (${g.siglas.join(', ')})`:' (todos os demais tipos)'}</td></tr>`).join('');
+
+rota();
+fetch('dados/dados.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+  D=j;D.vereadores.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  for(const v of D.vereadores)autorNome[v.autorID]=v.nome;
+  $('upd').textContent='Atualizado em '+D.coletado;
+  inicio();lista();sessoes();rota();
+}).catch(()=>{$('sinais').innerHTML='<p class="vazio">Não foi possível carregar os dados. Tente recarregar a página.</p>'});
+}
+</script>
+</body>
+</html>
