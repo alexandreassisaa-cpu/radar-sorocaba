@@ -1,0 +1,63 @@
+{
+  "_leia": "Registros coletados em 10/12/2026 (navegador, fontes oficiais). Cada bloco traz a fonte. Valores monetários em centavos.",
+  "tse_2024": {
+    "fonte": "TSE — DivulgaCandContas (API pública do próprio portal) e resultados.tse.jus.br",
+    "municipio_tse": "71455",
+    "municipio_ibge": "3552205",
+    "eleicao_id": "2045202024",
+    "api_candidatos": "https://divulgacandcontas.tse.jus.br/divulga/rest/v1/candidatura/listar/2024/71455/2045202024/13/candidatos",
+    "api_resultado_vereador": "https://resultados.tse.jus.br/oficial/ele2024/619/dados/sp/sp71455-c0013-e000619-u.json",
+    "api_resultado_prefeito": "https://resultados.tse.jus.br/oficial/ele2024/619/dados/sp/sp71455-c0011-e000619-u.json",
+    "pagina_candidato": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/2045202024/71455/{id}",
+    "candidatos_vereador": 475,
+    "votos_validos_vereador": 339367,
+    "votos_nominais_vereador": 321159,
+    "votos_legenda_vereador": 18208,
+    "identificacao": "Os 27 nomes da lista oficial da Câmara foram encontrados, cada um uma única vez, pelo nome completo, entre os candidatos a vereador de Sorocaba (código TSE 71455) na eleição de 2024; o número do candidato e o identificador (sqcand) conferem com o arquivo de resultado.",
+    "campo_gasto": "O campo gastoCampanha1T vale 206.163,89 para todos os candidatos: é o limite legal de gastos, não o valor gasto. Não é publicado como gasto.",
+    "nao_coletado": "CPF, título de eleitor, data de nascimento, descrição detalhada dos bens (pode conter endereços) e e-mails não são guardados nem publicados."
+  },
+  "executivo_2024": {
+    "prefeito": {"tse_id": "250001997217", "nome_urna": "RODRIGO MANGA", "nome": "RODRIGO MAGANHATO", "partido_eleicao": "REPUBLICANOS", "numero": 10, "resultado": "Eleito", "votos": 263063, "pct": "73,75", "total_bens": 52864500, "n_bens": 6, "bens_grupos": {"dinheiro_aplicacoes": 15780000, "imoveis": 17100000, "veiculos": 17650000, "outros": 2334500}, "anteriores": [[2020, "Prefeito", "SOROCABA", "REPUBLICANOS", "Eleito"], [2016, "Vereador", "SOROCABA", "DEM", "Eleito por QP"], [2012, "Vereador", "SOROCABA", "PP", "Eleito por média"]]},
+    "vice": {"tse_id": "250001997216", "nome_urna": "FERNANDO COSTA", "nome": "FERNANDO MARTINS DA COSTA NETO", "partido_eleicao": "PSD", "total_bens": 109895000, "n_bens": 8, "bens_grupos": {"imoveis": 23145000, "veiculos": 30000000, "dinheiro_aplicacoes": 46750000, "participacoes": 10000000}, "anteriores": [[2020, "Vice-prefeito", "SOROCABA", "PSD", "Eleito"]]},
+    "outros_candidatos": [["DANILO BALAS", "PL", 48445, "13,58"], ["PAULINHO DO TRANSPORTE", "PT", 44447, "12,46"], ["CALEBE HENRIQUE", "PCO", 754, "0,21"]],
+    "votos_validos_prefeito": 356709,
+    "turnos": "Eleição decidida no 1º turno (não há arquivo de 2º turno).",
+    "situacao_atual": "Não verificada em fonte oficial nesta coleta. O site mostra só os dados da eleição de 2024."
+  },
+  "subsidio": {
+    "fonte": "Câmara Municipal de Sorocaba — Portaria nº 001/2026 (valores em 31/12/2025), retificada pela Portaria nº 004/2026 (só o cargo de Oficial de Comunicação)",
+    "url": "https://www.camarasorocaba.sp.gov.br:8183/publicFiles/file/69c12090c403d903bfce276b",
+    "pasta": "https://www.camarasorocaba.sp.gov.br/arquivos_publicos.html?id=5e3f0d0305d7040f28b4477b",
+    "data_publicacao": "05/01/2026",
+    "referencia": "31/12/2025",
+    "vereador_mensal": 1800000,
+    "presidente_mensal": 1890000,
+    "observacao": "PDF digitalizado (imagem); valores lidos na página 2 do documento oficial. Remuneração efetivamente paga, descontos e valor líquido não constam deste documento."
+  },
+  "ibge": {
+    "fonte": "IBGE — Cidades@ Sorocaba, Estimativas da População (referência 1º/7/2025)",
+    "url": "https://www.ibge.gov.br/cidades-e-estados/sp/sorocaba.html",
+    "codigo": "3552205",
+    "populacao_estimada_2025": 762172,
+    "populacao_censo_2022": 723682
+  },
+  "politicometro": {
+    "verificado_em": "10/12/2026",
+    "resultado": "Sem API pública autorizada. O robots.txt do site bloqueia /api/ para todos os robôs. Não há documentação, licença de dados ou exportação pública. O próprio site diz usar só fontes oficiais; o Radar conecta-se diretamente a essas fontes (TSE, Câmara, TCE)."
+  },
+  "radarptlandia": {
+    "verificado_em": "10/12/2026",
+    "ideias_aproveitadas": "Cartão do vereador com presença (x de y sessões, ausências justificadas e faltas), salário mensal, votos na última eleição, grupos de propostas e votos sim/não. Implementação própria; sem cópia de código ou marca."
+  },
+  "fotos_commons": {
+    "verificado_em": "10/12/2026",
+    "candidatas": [
+      ["File:Catedral Metropolitana de Sorocaba - Sorocaba - 20240919105254.jpg", "CC BY-SA 4.0", "Ferik80", "2024-09-19"],
+      ["File:Catedral Sorocaba.JPG", "CC BY 2.0", "RobSabino", "2012-12-09"],
+      ["File:Bandeira de Sorocaba na Câmara Municipal (5224406465).jpg", "CC BY 2.0", "Roberto Sabino", "2010-11-27"],
+      ["File:Predio dos correios de Sorocaba, antiga Camara municipal.jpg", "CC BY 4.0", "Ferik80", "2025-11-01"]
+    ],
+    "observacao": "Não foi encontrada no Commons foto atual do prédio da Câmara com licença livre. Fotos dos vereadores: não usadas (sem autorização de reutilização localizada)."
+  }
+}
