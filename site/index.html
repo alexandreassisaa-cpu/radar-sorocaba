@@ -776,7 +776,7 @@ function prefeitura(){
   const M=D.municipio,el=$('pre-c');if(!M){el.innerHTML=indisponivel('Finanças do município','Ainda não integradas.');return}
   const S=M.siconfi,T=M.tce,pop=D.ibge&&D.ibge.populacao;
   const b=a=>S.balanco[a],rI=a=>b(a)['RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)'],dI=a=>b(a)['DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)'];
-  const bloco=a=>`<h3 style="margin-top:14px">${a} (${esc(S.periodos[a])})</h3><div class="kpis">
+  const bloco=a=>`<h3 style="margin-top:14px">${a} — ${esc(S.periodos[a])}</h3><div class="kpis">
     <div><span>Receita prevista (atualizada)</span><b>${bi(rI(a).pa)}</b><span>o que o orçamento esperava arrecadar no ano</span></div>
     <div><span>Receita arrecadada</span><b>${bi(rI(a).arr)}</b><span>o que entrou de fato no período</span></div>
     <div><span>Despesa autorizada (dotação atualizada)</span><b>${bi(dI(a).da)}</b><span>limite de gasto do ano</span></div>
@@ -834,7 +834,7 @@ const dbr=s=>String(s||'').slice(0,10).split('-').reverse().join('/');
 function desenharContratos(){
   const el=$('ct-c'),L=CT.contratos,O=CT.orgaos,e=ctEstado;
   const anos=[...new Set(L.map(c=>(c.assinatura||c.publicacao||'').slice(0,4)).filter(Boolean))].sort();
-  const resumo=Object.keys(O).map(k=>{const x=L.filter(c=>c.orgao===k);return `<div><span>${esc(O[k])}</span><b>${fmt(x.length)}</b><span>contratos · ${bi(x.reduce((t,c)=>t+c.valor_global,0))} contratados (valor global)</span></div>`}).join('');
+  const resumo=Object.keys(O).map(k=>{const x=L.filter(c=>c.orgao===k);return `<div><span>${esc(O[k])}</span><b>${fmt(x.length)}</b><span>contratos · ${brl0(x.reduce((t,c)=>t+c.valor_global,0))} contratados (valor global)</span></div>`}).join('');
   const q=norm(e.q),qd=e.q.replace(/\D/g,'');
   const F=L.filter(c=>(!e.org||c.orgao===e.org)&&(!e.ano||(c.assinatura||c.publicacao||'').startsWith(e.ano))&&(!e.forn||c.fornecedor_doc===e.forn)&&(!q||norm(c.objeto+' '+c.fornecedor+' '+(c.unidade||'')).includes(q)||(qd.length>=8&&(c.fornecedor_doc||'').includes(qd))));
   F.sort((a,b)=>(b.assinatura||'').localeCompare(a.assinatura||''));
