@@ -1,46 +1,33 @@
-# PROGRESSO.md — onde o trabalho parou
-
-Arquivo para retomar o desenvolvimento sem repetir etapas. Atualizado a cada etapa concluída.
+# PROGRESSO.md — onde o trabalho está (para retomar sem repetir etapas)
 
 Última atualização: 10/12/2026, noite.
 
-## Ponto de recuperação
+## Pontos de recuperação
 
-- Ramo `ponto-recuperacao-2026-12-10` no GitHub = site funcionando antes do comando mestre (a criação de *tag* foi recusada pelo GitHub; o ramo cumpre o mesmo papel).
-- Para voltar: abrir um pedido de mesclagem desse ramo para `main`, ou pedir ao Claude.
+- Ramo `ponto-recuperacao-2026-12-10` no GitHub = versão publicada antes da reconstrução visual (o envio de tags é recusado pelo proxy; por isso é um ramo).
+- Trabalho atual: ramo `fase-3-portal`.
 
-## Comando mestre — situação por fase
+## Concluído e publicado
 
-| Fase | Situação |
-|---|---|
-| 1. Diagnóstico e segurança | Concluída. Carregamento corrigido na segunda etapa (dados embutidos). Ponto de recuperação criado. |
-| 2. Integração das fontes | Em andamento. Feito: Câmara (propostas, presença, comissões), emendas, TCE (despesas da Câmara), TSE 2024 (votos, bens declarados, histórico de candidaturas), subsídio (Portaria 001/2026), IBGE (população 2025). Politicômetro: sem API autorizada (ver FONTES.md). |
-| 3. Identidade visual | Em andamento: nova página inicial no modelo da imagem enviada. |
-| 4. Transparência política | Parcial: perfis, presença, eleições 2024, patrimônio declarado 2024, prefeito e vice (eleição 2024). Faltam: campanhas (receitas/despesas), votos nominais (a Câmara não publica). |
-| 5. Transparência financeira | Parcial: despesas da Câmara, emendas, subsídio legal. Faltam: folha efetivamente paga, assessores, diárias, contratos, orçamento da Prefeitura. |
-| 6. Cruzamento de dados | Não iniciada (depende de contratos e de receitas/despesas de campanha). |
-| 7. Engajamento | Parcial: busca por bairro ao vivo, WhatsApp no perfil. Faltam: pedidos recorrentes, cartões compartilháveis. |
-| 8. Publicação | Repetida a cada etapa. |
+1. Fase 2 (PR #1 e #2): site com propostas por vereador, validação, robô diário (precisa de computador no Brasil), GitHub Pages.
+2. Segunda etapa (PR #3): dados embutidos na página, presença (PDFs oficiais), emendas (portal scmweb), despesas da Câmara (TCE-SP), autoria principal, identidade vermelho/amarelo/grafite.
 
-## Dados já coletados (não coletar de novo sem motivo)
+## Concluído nesta etapa (comando mestre), ainda não publicado
 
-- `scripts_locais/contagens_2025_2026_principal.txt` — propostas por vereador, ano e tipo (com autoria principal).
-- `scripts_locais/presenca_2025_2026.txt` — presença (44 relatórios oficiais).
-- `scripts_locais/emendas_por_vereador.txt` — emendas 2026 e 2027.
-- `scripts_locais/despesas_camara_tce.txt` — despesas da Câmara por mês (TCE).
-- `scripts_locais/tse_2024_vereadores.jsonl` — TSE 2024: votos, % válidos, bens declarados (total e grupos), candidaturas anteriores. Formato: `[id_radar, id_tse, nome_urna, numero, partido, resultado, votos, pct, total_bens_centavos, n_bens, grupos, anteriores]`.
-- `scripts_locais/outras_fontes_2026-12-10.json` — prefeito e vice (TSE 2024), subsídio, IBGE, Politicômetro, RadarPTlândia, fotos livres do Commons.
+- **Politicômetro:** sem API pública autorizada. O `robots.txt` do site proíbe `/api/` para todos os robôs; não há documentação nem licença de dados. Decisão: conectar direto às fontes oficiais que ele usa (TSE, Câmara, TCE).
+- **RadarPTlândia:** analisado. Cartão do vereador com presença, salário, votos na eleição e propostas por grupo; votos nominais vêm da Câmara de lá (a de Sorocaba não publica).
+- **TSE (eleição 2024):** código TSE de Sorocaba = 71455 (IBGE 3552205). Os 27 vereadores foram ligados ao registro do TSE (votos, % dos válidos, resultado, bens declarados por grupo, candidaturas anteriores). Prefeito e vice também. Arquivo: `scripts_locais/tse_eleicao_2024.jsonl`. Sem CPF, título, nascimento ou descrição dos bens.
+- **Subsídio:** R$ 18.000,00 (vereador) e R$ 18.900,00 (presidente), Portaria 001/2026, valores em 31/12/2025.
+- **IBGE:** população estimada 2025 = 762.172.
+- **Imagens:** foto da Catedral (CC BY-SA 4.0, Ferik80) e bandeira oficial (domínio público), ambas da Wikimedia Commons, exibidas por link (o servidor de trabalho não consegue baixá-las).
+- `scripts_locais/montar_dados_fase3.py` acrescenta tudo isso ao `dados.json`.
 
-## Como a coleta foi feita (para automatizar)
+## Próximos passos (nesta ordem)
 
-- TSE: `divulgacandcontas.tse.jus.br/divulga/rest/v1/candidatura/listar/2024/71455/2045202024/13/candidatos` (lista) e `.../candidatura/buscar/2024/71455/2045202024/candidato/{id}` (detalhe com bens); votos em `resultados.tse.jus.br/oficial/ele2024/619/dados/sp/sp71455-c0013-e000619-u.json`. Código TSE de Sorocaba: 71455 (IBGE 3552205). A coleta automática ainda não foi escrita no robô.
-- Subsídio: PDF digitalizado (imagem), lido visualmente; precisa de conferência a cada nova portaria.
+1. Reconstruir a página inicial no modelo da imagem enviada (cabeçalho branco, menu vermelho, "Você sabe quanto custa a Câmara?", painéis, rodapé grafite com bandeira).
+2. Menu inferior: Início | Vereadores | Meu bairro | Dinheiro público | Mais.
+3. Perfil em abas (Quem é, Eleições, Patrimônio declarado, Atividades, Presença, Emendas, Remuneração).
+4. Seção Prefeito e vice (dados da eleição 2024).
+5. Testar em 320, 375, 390, 430, 768 e 1440 px; publicar; conferir no ar.
 
-## Próximos passos
-
-1. Publicar a nova página inicial e as novas seções (em andamento).
-2. Receitas e despesas de campanha (TSE, dados abertos de prestação de contas).
-3. Folha de pagamento efetiva (portal de transparência da Câmara: "Vencimentos").
-4. Contratos e fornecedores (PNCP e portais).
-5. Pedidos recorrentes (agrupar Indicações por endereço com regra transparente).
-6. Coletor automático do TSE no robô.
+Ver PENDENCIAS.md para o que depende de fontes ainda não integradas.
