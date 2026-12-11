@@ -41,7 +41,9 @@ O Radar Sorocaba é uma iniciativa independente, sem vínculo com a Câmara Muni
 - Toda contagem precisa poder ser refeita a partir dos registros em `site/dados/` e da consulta oficial indicada.
 - Totais gerais contam cada proposição **uma vez só** (deduplicação pelo `id` oficial), mesmo que tenha vários autores.
 - O tipo legislativo oficial (Indicação, Requerimento etc.) fica sempre visível ao lado do nome popular.
-- Sem brasões, símbolos oficiais, logotipos ou layouts que imitem a Câmara ou a Prefeitura. As cores do site (vermelho, amarelo-ouro e grafite) lembram a bandeira de Sorocaba; a bandeira e o brasão não são reproduzidos, e o aviso "Site independente" fica sempre visível no topo.
+- Sem brasões, logotipos ou layouts que imitem a Câmara ou a Prefeitura. As cores (vermelho, amarelo e grafite) lembram a bandeira de Sorocaba. A bandeira oficial aparece só no rodapé, pequena, identificada e acompanhada do aviso de independência (imagem de domínio público da Wikimedia Commons, sem alteração). O aviso "Site independente" fica sempre visível no topo.
+- Fotos de lugares só com licença livre e crédito visível (autor, licença, link).
+- Dados eleitorais (TSE): nunca gravar CPF, título de eleitor, data de nascimento nem a descrição dos bens; só totais por tipo de bem. Patrimônio declarado sempre com o aviso de que não é patrimônio atual nem valor de mercado.
 - Sem fotos de vereadores até haver autorização clara de reutilização e origem registrada (pasta `site/assets/vereadores/`). Enquanto isso, o mesmo ícone neutro para todos, com o aviso "fotografia oficial não disponível".
 - Pagamentos a pessoas físicas aparecem só somados, sem nomes.
 - Só contatos institucionais (telefone de gabinete). Nada de CPF, RG, endereço residencial ou telefone particular.

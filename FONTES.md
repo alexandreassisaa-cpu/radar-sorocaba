@@ -55,6 +55,35 @@ Paginação: parâmetros `pag` (página, começa em 1) e `qtd` (itens por págin
 - `https://transparencia.tce.sp.gov.br/api/json/despesas/sorocaba/{ano}/{mes}` — todas as despesas do município no mês; o Radar usa só o órgão "CÂMARA MUNICIPAL DE SOROCABA".
 - Eventos: Empenhado, Reforço, Anulação, Valor Liquidado, Valor Pago. Valores com vírgula decimal.
 
+### TSE — DivulgaCandContas e resultados oficiais — integrado em 10/12/2026
+
+- Código TSE de Sorocaba: **71455** (o código IBGE é 3552205; são diferentes). Eleição municipal 2024: id 2045202024.
+- Candidaturas: `https://divulgacandcontas.tse.jus.br/divulga/rest/v1/candidatura/listar/2024/71455/2045202024/13/candidatos` (13 = vereador, 11 = prefeito) e o detalhe `.../candidatura/buscar/2024/71455/2045202024/candidato/{id}` (bens declarados, candidaturas anteriores).
+- Votos: `https://resultados.tse.jus.br/oficial/ele2024/619/dados/sp/sp71455-c0013-e000619-u.json` (campo `vap`; `sqcand` = id da candidatura).
+- Identidade: nome completo igual, dentro das candidaturas a vereador de Sorocaba em 2024; 27 de 27 com correspondência única.
+- O campo `gastoCampanha1T` é igual para todos (R$ 206.163,89): é o limite legal de gastos, não o gasto. Não é usado.
+- Prestação de contas de campanha: a consulta testada respondeu vazia; pendente.
+- Registro: `scripts_locais/tse_eleicao_2024.jsonl`.
+
+### Subsídio dos vereadores (Arquivos Públicos da Câmara) — integrado em 10/12/2026
+
+- Pasta "Valor de Subsídio e Remuneração de Cargos e Empregos Públicos": https://www.camarasorocaba.sp.gov.br/arquivos_publicos.html?id=5e3f0d0305d7040f28b4477b
+- Portaria nº 001/2026 (05/01/2026), valores em 31/12/2025: vereador R$ 18.000,00; presidente R$ 18.900,00. PDF digitalizado (imagem), lido visualmente; a Portaria 004/2026 retifica só o cargo de Oficial de Comunicação.
+
+### IBGE — integrado em 10/12/2026
+
+- IBGE Cidades: população estimada 2025 = 762.172 (Censo 2022: 723.682). https://www.ibge.gov.br/cidades-e-estados/sp/sorocaba.html
+
+### Imagens (Wikimedia Commons)
+
+- Catedral Metropolitana de Sorocaba, foto de Ferik80, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_Sorocaba_-_Sorocaba_-_20240919105254.jpg
+- Bandeira do Município (domínio público): https://commons.wikimedia.org/wiki/File:BandeiraSorocaba.svg
+- Exibidas por link direto (o servidor de trabalho não acessa a Wikimedia para baixar cópias). Não há foto da sede atual da Câmara com licença livre na Commons.
+
+### Politicômetro
+
+- Não tem API pública autorizada: o `robots.txt` proíbe `/api/` a todos os robôs, e não há documentação, licença de dados nem termos que permitam reuso. O Radar não usa o Politicômetro; usa as mesmas fontes oficiais diretamente (TSE, Câmara, TCE).
+
 ## Verificadas, ainda não integradas
 
 - Atas das sessões (PDF com texto digital, não escaneado): registram resultado de cada votação e quórum, não o voto de cada vereador. Ex.: ata da 68ª Sessão Ordinária de 29/10/2026.
