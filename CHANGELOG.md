@@ -1,5 +1,15 @@
 # CHANGELOG.md — histórico de alterações
 
+## 10/12/2026 (madrugada) — comando mestre, fase 3
+
+- **Página inicial reconstruída** no modelo enviado: cabeçalho branco com logotipo próprio, menu vermelho, “Você sabe quanto custa a Câmara de Sorocaba?” com o valor pago em 2025 (TCE-SP) dividido por credor, cartões de subsídio, busca por bairro e pedidos repetidos (em preparação), atividades dos vereadores e rodapé grafite.
+- **Novas fontes:** TSE (votos e bens declarados em 2024, candidaturas anteriores; prefeito e vice), subsídio oficial (Portaria 001/2026), população do IBGE.
+- **Novas seções:** Dinheiro público (custo por habitante, mensal, diário, por cadeira, comparação com o mesmo período de 2025), Prefeito e vice, perfil do vereador em abas.
+- **Menu do celular:** Início, Vereadores, Meu bairro, Dinheiro público, Mais.
+- **Bandeira oficial** no rodapé (domínio público) e foto da Catedral (CC BY-SA 4.0) com créditos. Regra do CLAUDE.md ajustada.
+- **Dados abertos:** download de planilha CSV dos vereadores.
+- **Politicômetro:** verificado; sem API autorizada. Não é usado.
+
 ## 10/12/2026 (noite) — segunda etapa
 
 - **Carregamento:** os dados validados passam a ser embutidos na página (`coletor/gerar_site.py`). O site não depende mais de uma segunda requisição; se algo falhar, aparece uma mensagem com a data da última atualização, nunca "Carregando" sem fim. Quem não executa JavaScript vê um resumo estático.

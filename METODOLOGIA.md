@@ -78,3 +78,15 @@ Consulta direta à API oficial: Indicações cujo assunto contém o texto digita
 ## O que o site não faz
 
 Não ordena vereadores por quantidade, não dá notas, não compara "produtividade" e não interpreta conteúdo. Ordem sempre alfabética.
+
+## Eleição de 2024, patrimônio declarado (TSE)
+
+- Votos: votos nominais do candidato no resultado oficial do TSE; percentual sobre os votos válidos para vereador (339.367).
+- Bens: soma dos valores declarados, agrupada em imóveis, veículos, dinheiro e aplicações, participações em empresas e outros, pelo tipo de bem informado ao TSE. A soma dos grupos é conferida contra o total.
+- Patrimônio declarado não é patrimônio atual nem valor de mercado; variações não são indício de irregularidade.
+
+## Custo da Câmara: indicadores
+
+- Divisão por credor (2025, valor pago): própria Câmara (CNPJ 50.333.616/0001-52), previdência (FUNSERV, CNPJ 67.366.310/0001-03, e INSS, CNPJ 29.979.036/0001-40), pessoas físicas (somadas) e demais pessoas jurídicas (= total − as três anteriores). As partes não se sobrepõem.
+- Por habitante = pago em 2025 ÷ 762.172. Médio mensal = ÷ 12. Médio diário = ÷ 365. Média por cadeira = ÷ 25 (média institucional).
+- Comparação 2026 × 2025: sempre o mesmo intervalo de meses (janeiro até o último mês de 2026 disponível no TCE). Variação nominal; correção pela inflação pendente.

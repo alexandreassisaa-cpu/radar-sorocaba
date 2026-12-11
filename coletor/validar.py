@@ -125,6 +125,15 @@ def main():
             if x["pago"] > x["liquidado"] * 1.02:
                 avisos.append(f"despesas {ano}: pago maior que liquidado (restos a pagar?)")
 
+    # eleição 2024 (TSE): soma dos grupos de bens = total; votos não negativos
+    for v in d["vereadores"]:
+        e = v.get("eleicao")
+        if e:
+            if sum(e["bens_grupos"].values()) != e["bens_total"]:
+                erros.append(f"TSE {v['nome']}: soma dos grupos de bens diferente do total")
+            if e["votos"] is None or e["votos"] < 0:
+                erros.append(f"TSE {v['nome']}: votos inválidos")
+
     ids = [p[0] for p in pedidos]
     if len(ids) != len(set(ids)):
         erros.append("pedidos repetidos em pedidos.json")
