@@ -90,3 +90,17 @@ Não ordena vereadores por quantidade, não dá notas, não compara "produtivida
 - Divisão por credor (2025, valor pago): própria Câmara (CNPJ 50.333.616/0001-52), previdência (FUNSERV, CNPJ 67.366.310/0001-03, e INSS, CNPJ 29.979.036/0001-40), pessoas físicas (somadas) e demais pessoas jurídicas (= total − as três anteriores). As partes não se sobrepõem.
 - Por habitante = pago em 2025 ÷ 762.172. Médio mensal = ÷ 12. Médio diário = ÷ 365. Média por cadeira = ÷ 25 (média institucional).
 - Comparação 2026 × 2025: sempre o mesmo intervalo de meses (janeiro até o último mês de 2026 disponível no TCE). Variação nominal; correção pela inflação pendente.
+
+## Contratos (PNCP)
+
+- Contratos publicados no PNCP pela Câmara e pela Prefeitura desde janeiro de 2025 (data de publicação no PNCP). Cada contrato conta uma vez (número de controle PNCP).
+- Valor inicial, valor global e valor acumulado são os informados ao PNCP. Valor contratado não é valor pago; os dois nunca são somados.
+- Ficha do fornecedor: contratos do mesmo CNPJ; pagamentos mostrados só quando o CNPJ está entre os maiores recebedores já integrados do TCE-SP.
+- Pessoa física contratada: nome e CPF não são publicados.
+
+## Finanças do município
+
+- Orçamento consolidado (SICONFI/RREO): receita prevista atualizada e arrecadada até o bimestre; despesa com dotação atualizada, empenhada, liquidada e paga; sem intraorçamentárias.
+- Despesa por função: liquidado até o bimestre; percentual sobre o total liquidado (exceto intraorçamentárias).
+- Por habitante: despesa liquidada consolidada de 2025 ÷ 762.172.
+- Prefeitura (TCE-SP): administração direta apenas; empenhado líquido = empenhado + reforço − anulação. Órgãos não são somados entre si (repasses internos apareceriam duas vezes).

@@ -21,13 +21,19 @@
 - Politicômetro: sem API autorizada (robots.txt proíbe /api/). Não usado.
 - Testes: 320, 375, 390, 430, 768 e 1440 px sem rolagem lateral nem erros de JavaScript; validar.py aprovado; busca ao vivo e abas conferidas no site publicado.
 
+## Fase 4 — contratos e Prefeitura (11/12/2026, PR seguinte ao #5)
+
+- PNCP: coletor `coletor/pncp.py` + `validar_contratos.py`, robô semanal `coletar-pncp.yml` (funciona nos servidores do GitHub). 1.329 contratos conferidos contra coleta independente no navegador.
+- TCE-SP (todos os órgãos, receitas) e SICONFI (RREO) registrados em `scripts_locais/` e montados por `scripts_locais/montar_dados_fase4.py`.
+- Site: seções #contratos e #prefeitura.
+
 ## Próximos passos sugeridos (nesta ordem)
 
 1. Pedidos que se repetem: baixar todas as Indicações (API da Câmara, `sigla=IND`) e agrupar por logradouro normalizado + tipo de pedido; publicar só depois de revisar uma amostra.
 2. Remuneração paga e assessores: portal de transparência da Câmara (Vencimentos).
 3. Campanhas 2024: arquivos de prestação de contas do TSE (dadosabertos.tse.jus.br), filtrando município 71455.
-4. Contratos e fornecedores: API do PNCP (CNPJ da Câmara 50.333.616/0001-52 e da Prefeitura).
-5. Gastos da Prefeitura: API do TCE-SP (mesmo coletor, outros órgãos) e SICONFI.
+4. Pagamentos de todos os fornecedores por CNPJ (TCE-SP) e termos aditivos (PNCP).
+5. Despesa da Prefeitura por secretaria (portal de transparência da Prefeitura).
 6. Correção pela inflação (IPCA, IBGE/SIDRA).
 
 Ver PENDENCIAS.md.

@@ -11,9 +11,12 @@
 | Campanhas eleitorais (receitas, despesas, doadores) | Não integrado | A consulta de prestação de contas do DivulgaCand respondeu vazia; próxima tentativa: arquivos de prestação de contas em dadosabertos.tse.jus.br. |
 | Votos nominais | Indisponível na fonte | A Câmara não publica. |
 | Pedidos que se repetem | Não feito | Exige baixar todas as Indicações com texto e agrupar endereços com critério revisado. |
-| Contratos e fornecedores (PNCP, Prefeitura) | Não integrado | PNCP tem API pública; próxima fase. |
-| Orçamento municipal (Prefeitura, SICONFI) | Não integrado | TCE-SP (todos os órgãos) e SICONFI. |
 | Central de cruzamento de dados | Não feito | Depende de contratos e campanhas. |
 | Variação corrigida pela inflação | Não feito | Série do IPCA (IBGE/SIDRA). |
 | Situação atual do mandato do prefeito | Não conferida | Mostrar só dados da eleição 2024 até haver fonte oficial. |
 | Robô diário automático | Parado | Precisa de um computador no Brasil cadastrado como runner (README). |
+| Contratos anteriores a 2025 ou fora do PNCP | Não integrado | Contratos da lei antiga ainda vigentes: portais de transparência da Câmara e da Prefeitura. |
+| Aditivos de contrato | Parcial | O PNCP traz valor acumulado; a lista de termos aditivos de cada contrato ainda não é consultada. |
+| Pagamentos por fornecedor (todos) | Parcial | Hoje só os 15 maiores (Prefeitura) e 10 maiores (Câmara); falta guardar a soma por CNPJ de todos. |
+| Despesa da Prefeitura por secretaria e programa | Não integrado | A API do TCE não traz a unidade; o RREO traz só função. Próxima fonte: portal de transparência da Prefeitura. |
+| Divergência Legislativa (SICONFI) × Câmara (TCE) | Em investigação | AUDITORIA.md, seção 9. |

@@ -80,6 +80,24 @@ Paginação: parâmetros `pag` (página, começa em 1) e `qtd` (itens por págin
 - Bandeira do Município (domínio público): https://commons.wikimedia.org/wiki/File:BandeiraSorocaba.svg
 - Exibidas por link direto (o servidor de trabalho não acessa a Wikimedia para baixar cópias). Não há foto da sede atual da Câmara com licença livre na Commons.
 
+### PNCP — contratos — integrado em 11/12/2026
+
+- API pública de consulta: `https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=AAAAMMDD&dataFinal=AAAAMMDD&cnpjOrgao=...&pagina=N&tamanhoPagina=100` (documentação: https://pncp.gov.br/api/consulta/swagger-ui/index.html).
+- CNPJs confirmados no próprio PNCP (órgãos com unidade em Sorocaba): Câmara 50.333.616/0001-52; Município de Sorocaba (Prefeitura) 46.634.044/0001-74.
+- O filtro de data é a data de publicação no PNCP. Janelas de um ano dão erro 504; o coletor consulta mês a mês.
+- Coletor `coletor/pncp.py`, executado pelo GitHub Actions (o PNCP aceita os servidores do GitHub). Robô semanal: `.github/workflows/coletar-pncp.yml`.
+
+### TCE-SP — despesas e receitas de todos os órgãos do município — integrado em 11/12/2026
+
+- Mesmas APIs de despesas e receitas (`/api/json/despesas|receitas/sorocaba/{ano}/{mes}`). Órgãos: Prefeitura, Câmara, SAAE, FUNSERV Previdência, FUNSERV Assistência Médica, URBES, Parque Tecnológico.
+- Formatos diferentes de número: despesas "22937,23"; receitas "658.160,53".
+- Registro: `scripts_locais/prefeitura_tce.txt`.
+
+### SICONFI (Tesouro Nacional) — RREO do município — integrado em 11/12/2026
+
+- `https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=ANO&nr_periodo=BIMESTRE&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2001&id_ente=3552205` (Anexo 01: balanço orçamentário; Anexo 02: despesa por função).
+- Registro: `scripts_locais/siconfi_rreo.txt`.
+
 ### Politicômetro
 
 - Não tem API pública autorizada: o `robots.txt` proíbe `/api/` a todos os robôs, e não há documentação, licença de dados nem termos que permitam reuso. O Radar não usa o Politicômetro; usa as mesmas fontes oficiais diretamente (TSE, Câmara, TCE).
