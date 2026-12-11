@@ -82,6 +82,13 @@ Execução nº 48661775450 do workflow "Testar conexão com a Câmara", nos serv
 - **Validação:** `validar.py` ganhou conferências de presença (25 nomes por sessão), emendas e despesas. Aprovou os dados reais; reprovou uma cópia em que um único registro de presença foi alterado.
 - **Site:** testado no Chrome sem interface, 390 px: sem rolagem lateral, sem erros de JavaScript; com a API da Câmara bloqueada, o Meu bairro e a lista de projetos mostram a mensagem de indisponibilidade (nada fica "carregando"). Sem JavaScript, aparece o resumo estático com números reais.
 
+## 9. Prefeitura, contratos e orçamento (11/12/2026)
+
+- **PNCP:** coleta feita duas vezes por caminhos independentes (navegador e robô do GitHub), resultado idêntico: Câmara 185 contratos, R$ 14.850.526,90 em valor global; Prefeitura 1.144 contratos, R$ 499.434.638,97. Nenhum número de controle repetido. 9 contratos com pessoa física: nome e CPF não gravados.
+- **TCE-SP:** os valores da Câmara obtidos na coleta de todos os órgãos são idênticos aos já publicados (2025 pago R$ 79.881.492,78). Prefeitura: soma dos meses = total anual; pago a pessoas jurídicas + pago a pessoas físicas = total pago; soma dos grupos de receita = receita total.
+- **SICONFI:** a soma das funções é igual ao total empenhado e ao total liquidado (2025 e 2026). Na dotação, a diferença é a reserva de contingência (2025: R$ 520 mil na dotação atualizada).
+- **Divergência registrada (não corrigida automaticamente):** função Legislativa no SICONFI 2025 (liquidado, sem intraorçamentárias): R$ 74.624.769,51. Câmara no TCE-SP 2025 (liquidado, todos os eventos): R$ 80.786.791,47. Diferença: R$ 6.162.021,96. Possível causa: o SICONFI separa as despesas intraorçamentárias (por exemplo, contribuições da Câmara à FUNSERV, que no TCE aparecem como pagamento à fundação, R$ 6,16 milhões em 2025). Situação: explicação compatível, ainda não confirmada no RREO por órgão. O site mostra cada número com a sua fonte e não escolhe um deles.
+
 ## Não verificado nesta fase
 
 - Robô diário: nunca executou uma coleta completa automática. Dos servidores do GitHub, a Câmara não responde (item 7); falta registrar um computador no Brasil.

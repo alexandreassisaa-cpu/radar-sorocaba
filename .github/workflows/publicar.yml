@@ -8,6 +8,11 @@ on:
     branches: [main]
     paths: ["site/**"]
   workflow_dispatch: {}
+  # depois que o robô do PNCP grava contratos novos (commits do robô não disparam o "push" acima)
+  workflow_run:
+    workflows: ["Coletar contratos (PNCP)"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -20,6 +25,7 @@ concurrency:
 
 jobs:
   publicar:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

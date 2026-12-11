@@ -1,5 +1,12 @@
 # CHANGELOG.md — histórico de alterações
 
+## 11/12/2026 — contratos, Prefeitura e orçamento da cidade
+
+- **Contratos e fornecedores:** 1.329 contratos da Câmara e da Prefeitura publicados no PNCP desde jan/2025, com busca por empresa, CNPJ e objeto, filtros e ficha do fornecedor. Coletor automático semanal no GitHub Actions.
+- **Quanto a cidade arrecada e gasta:** orçamento consolidado (SICONFI), despesa por área, receitas por origem, gastos da Prefeitura por mês, maiores recebedores e todos os órgãos do município (TCE-SP).
+- **Divergência registrada** entre a função Legislativa (SICONFI) e a despesa da Câmara (TCE-SP): ver AUDITORIA.md, seção 9.
+- Publicação automática passa a rodar também depois do robô do PNCP.
+
 ## 10/12/2026 (madrugada) — comando mestre, fase 3
 
 - **Página inicial reconstruída** no modelo enviado: cabeçalho branco com logotipo próprio, menu vermelho, “Você sabe quanto custa a Câmara de Sorocaba?” com o valor pago em 2025 (TCE-SP) dividido por credor, cartões de subsídio, busca por bairro e pedidos repetidos (em preparação), atividades dos vereadores e rodapé grafite.
