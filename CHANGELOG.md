@@ -1,5 +1,9 @@
 # CHANGELOG.md — histórico de alterações
 
+## 11/12/2026 (noite) — estrutura para fotografias
+
+- Pasta `site/assets/vereadores/` com registro `fotos.json` e passo a passo. O site mostra a foto só com registro completo (fonte, origem, crédito, autorização, data) e exibe o crédito no perfil. Na publicação, as fotos são reduzidas, convertidas para WebP e ficam sem metadados. Nenhuma foto foi adicionada.
+
 ## 11/12/2026 (noite) — Radar Cidadão, fase 1
 
 - Novo módulo **Radar Cidadão — sua cidade, sua voz**: destaque na página inicial, menu do topo e do celular.
