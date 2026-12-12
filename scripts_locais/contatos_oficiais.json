@@ -1,0 +1,385 @@
+{
+ "_info": "Contatos institucionais verificados em 11/12/2026 na ficha oficial de cada vereador (https://sorocaba.camarasempapel.com.br/spl/parlamentar.aspx?id=ID), conferidos com a API de dados abertos da Câmara (parlamentarTelefone, parlamentarEmail). 'celular' é o número publicado pela Câmara no campo Celular; a Câmara não informa se ele tem WhatsApp, por isso o Radar não oferece envio direto por WhatsApp para esse número. 'formulario' é o formulário oficial 'Fale com o vereador' do site da Câmara.",
+ "verificado_em": "11/12/2026",
+ "fonte_ficha": "https://sorocaba.camarasempapel.com.br/spl/parlamentar.aspx?id=",
+ "fonte_formulario": "https://sorocaba.camarasempapel.com.br/spl/parlamentar-formulario.aspx?id=",
+ "vereadores": {
+  "39": {
+   "telefones": [
+    "(15) 3238-1194"
+   ],
+   "celular": null,
+   "email": "vereadortoninhocorredor@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": "25",
+   "formulario": true,
+   "redes": []
+  },
+  "40": {
+   "telefones": [
+    "(15) 3238-1193"
+   ],
+   "celular": null,
+   "email": "vereadoralexandredahorta@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": null,
+   "formulario": true,
+   "redes": []
+  },
+  "3": {
+   "telefones": [
+    "(15) 3238-1131",
+    "(15) 3238-1111"
+   ],
+   "celular": null,
+   "email": "antoniosilvano@camarasorocaba.sp.gov.br",
+   "email_obs": "e-mail da API da Câmara (a ficha pública está sem e-mail)",
+   "site": null,
+   "gabinete": "01",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/profile.php?id=100012704735228",
+    "http://www.instagram.com/silvanojrvereador/"
+   ]
+  },
+  "5": {
+   "telefones": [
+    "(15) 3238-1143"
+   ],
+   "celular": null,
+   "email": "cicerojoao@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": "14",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/cicerojoa",
+    "http://www.instagram.com/cicerojoaooficial/"
+   ]
+  },
+  "7": {
+   "telefones": [
+    "(15) 3238-1134"
+   ],
+   "celular": null,
+   "email": "dylandantas@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": "04",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/dylandantassp",
+    "http://www.twitter.com/dylandantassp",
+    "http://www.instagram.com/dylandantassp",
+    "http://www.youtube.com/dylandantas"
+   ]
+  },
+  "10": {
+   "telefones": [
+    "(15) 2105-8350"
+   ],
+   "celular": "(15) 99805-5234",
+   "email": "fernandagarcia@camarasorocaba.sp.gov.br",
+   "site": "http://www.fernandagarcia.com.br",
+   "gabinete": "17",
+   "formulario": true,
+   "redes": [
+    "https://www.facebook.com/fernandagarciavereadora",
+    "http://www.twitter.com/fernandapsol50",
+    "http://www.instagram.com/fernandagarciapsol/",
+    "https://www.youtube.com/@FernandaGarciaPSOL"
+   ]
+  },
+  "11": {
+   "telefones": [
+    "(15) 3238-1148"
+   ],
+   "celular": null,
+   "email": "fernandodini@camarasorocaba.sp.gov.br",
+   "site": "http://www.politicopresente.com/",
+   "gabinete": "18",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/fernandodinioficial",
+    "http://www.instagram.com/fernando_dini/"
+   ]
+  },
+  "43": {
+   "telefones": [
+    "(15) 3238-1191"
+   ],
+   "celular": null,
+   "email": "henriarida@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": null,
+   "formulario": true,
+   "redes": []
+  },
+  "23": {
+   "telefones": [
+    "(15) 3238-1144"
+   ],
+   "celular": null,
+   "email": "iarabernardi@camarasorocaba.sp.gov.br",
+   "site": "http://www.iarabernardi.com.br",
+   "gabinete": "13",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/IaraBernardi",
+    "http://www.twitter.com/iarapt",
+    "http://www.instagram.com/iarabernardi",
+    "http://www.youtube.com/IaraBernardi"
+   ]
+  },
+  "2": {
+   "telefones": [
+    "(15) 3238-1125",
+    "(15) 3238-1111"
+   ],
+   "celular": "(15) 99188-0011",
+   "email": "italomoreira@camarasorocaba.sp.gov.br",
+   "site": "http://www.cidadaoparticipa.com.br/italomoreira/",
+   "gabinete": "05",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/italomoreirasp",
+    "http://www.instagram.com/italomoreirasp/"
+   ]
+  },
+  "47": {
+   "telefones": [
+    "(15) 3238-1133"
+   ],
+   "celular": null,
+   "email": "vereadorizidio@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": null,
+   "formulario": true,
+   "redes": []
+  },
+  "17": {
+   "telefones": [
+    "(15) 3238-1140"
+   ],
+   "celular": "(15) 99626-2800",
+   "email": "viniciusaith@camarasorocaba.sp.gov.br",
+   "site": "http://www.viniciusaith.com.br/",
+   "gabinete": "10",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/viniciusaithsp",
+    "http://www.instagram.com/viniciusaith/"
+   ]
+  },
+  "38": {
+   "telefones": [
+    "(15) 3238-1151"
+   ],
+   "celular": "(15) 99629-2555",
+   "email": "vereadorajussarafernandes@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": "9",
+   "formulario": true,
+   "redes": []
+  },
+  "19": {
+   "telefones": [
+    "(15) 3238-1143"
+   ],
+   "celular": "(15) 98144-0844",
+   "email": "pericles.regis@camarasorocaba.sp.gov.br",
+   "site": "http://www.periclesregis.com.br/",
+   "gabinete": "14",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/pericles.regis",
+    "http://www.instagram.com/pericles_regis/"
+   ]
+  },
+  "48": {
+   "telefones": [
+    "(15) 3238-1140"
+   ],
+   "celular": "(15) 99758-1513",
+   "email": "vereadormilitao@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": "10",
+   "formulario": false,
+   "redes": [
+    "https://www.instagram.com/rafael_militao_"
+   ]
+  },
+  "41": {
+   "telefones": [
+    "(15) 3238-1190"
+   ],
+   "celular": null,
+   "email": "raulmarcelo@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": null,
+   "formulario": true,
+   "redes": []
+  },
+  "44": {
+   "telefones": [
+    "(15) 3238-1192"
+   ],
+   "celular": null,
+   "email": "vereadorrobertofreitas@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": "22",
+   "formulario": true,
+   "redes": []
+  },
+  "45": {
+   "telefones": [
+    "(15) 3238-1142"
+   ],
+   "celular": null,
+   "email": "rodolfolima@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": null,
+   "formulario": true,
+   "redes": []
+  },
+  "46": {
+   "telefones": [
+    "(15) 3238-1145"
+   ],
+   "celular": null,
+   "email": "vereadorrogeriomarques@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": null,
+   "formulario": false,
+   "redes": []
+  },
+  "42": {
+   "telefones": [
+    "(15) 3238-1136"
+   ],
+   "celular": "(15) 98804-1212",
+   "email": "tatianecostabr@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": null,
+   "formulario": true,
+   "redes": []
+  },
+  "18": {
+   "telefones": [
+    "(15) 3238-1137"
+   ],
+   "celular": null,
+   "email": "vereadorluissantos@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": "07",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/verluissantos",
+    "http://www.instagram.com/vereadorluis/"
+   ]
+  },
+  "4": {
+   "telefones": [
+    "(15) 3238-1149"
+   ],
+   "celular": null,
+   "email": "caiooliveira@camarasorocaba.sp.gov.br",
+   "site": "http://www.vereadorcaiooliveira.com.br/",
+   "gabinete": "19",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/caiooliveiravereador",
+    "http://www.twitter.com/caiooliveiraver",
+    "http://www.instagram.com/caiooliveiravereador/",
+    "http://www.youtube.com/@caiooliveiravereador"
+   ]
+  },
+  "13": {
+   "telefones": [
+    "(15) 3238-1146"
+   ],
+   "celular": null,
+   "email": "claudiosorocaba@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": "16",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/claudiosorocaba1",
+    "http://www.instagram.com/claudio.sorocaba1/"
+   ]
+  },
+  "6": {
+   "telefones": [
+    "(15) 3238-1141"
+   ],
+   "celular": "(15) 99857-3301",
+   "email": "cristianopassos@camarasorocaba.sp.gov.br",
+   "site": null,
+   "gabinete": "11",
+   "formulario": true,
+   "redes": [
+    "https://www.facebook.com/vereadorcristianopassos10",
+    "http://www.instagram.com/cristianopas10/"
+   ]
+  },
+  "9": {
+   "telefones": [
+    "(15) 3238-1138"
+   ],
+   "celular": "(15) 99171-9729",
+   "email": "vereadorfaustoperes@camarasorocaba.sp.gov.br",
+   "site": "http://www.cidadaoparticipa.com.br/faustoperes/",
+   "gabinete": "08",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/faustoperespodemos",
+    "http://www.instagram.com/fausto.peres/"
+   ]
+  },
+  "22": {
+   "telefones": [
+    "(15) 3238-1147"
+   ],
+   "celular": null,
+   "email": "gabinetejoaodonizeti@gmail.com",
+   "email_obs": "e-mail de gabinete divulgado pela Câmara, fora do domínio da Câmara",
+   "site": "http://www.joaodonizeti.com/",
+   "gabinete": "20",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/joaodvereador",
+    "http://www.twitter.com/joao_donizeti_",
+    "http://www.instagram.com/joaodvereador/",
+    "http://www.youtube.com/@joao_donizeti"
+   ]
+  },
+  "8": {
+   "telefones": [
+    "(15) 3238-1132"
+   ],
+   "celular": null,
+   "email": "vereadorfabiosimoa@camarasorocaba.sp.gov.br",
+   "site": "http://www.cidadaoparticipa.com.br/fabiosimoa/",
+   "gabinete": "02",
+   "formulario": true,
+   "redes": [
+    "http://www.facebook.com/vereadorfabiosimoa",
+    "http://www.instagram.com/vereadorfabiosimoa/"
+   ]
+  }
+ },
+ "prefeitura": {
+  "verificado_em": "11/12/2026",
+  "fonte": "https://ouvidoria.sorocaba.sp.gov.br/",
+  "telefone": "156",
+  "telefone_ouvidoria": "(15) 3238-2159",
+  "whatsapp": "(15) 99129-2426",
+  "whatsapp_horario": "segunda a sexta-feira, em dias úteis, das 8h às 17h",
+  "email_ouvidoria": "gabineteouvidoria@sorocaba.sp.gov.br",
+  "central_online": "https://central156.sorocaba.sp.gov.br/atendimento",
+  "central_online_horario": "24 horas, 7 dias por semana",
+  "novo_sistema": "https://atendimento156.sorocaba.sp.gov.br/",
+  "consulta_protocolo": "https://atendimento156.sorocaba.sp.gov.br/portal156/consulta-protocolo/",
+  "carta_servicos": "https://atendimento156.sorocaba.sp.gov.br/portal156/carta-servico/",
+  "ouvidoria": "https://ouvidoria.sorocaba.sp.gov.br/",
+  "api_publica": "Não localizada. O portal 156 exige cadastro para abrir solicitações e não publica API para terceiros; o Radar só leva o cidadão aos canais oficiais."
+ }
+}
