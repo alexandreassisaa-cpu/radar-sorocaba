@@ -1,11 +1,7 @@
 {
  "_como_usar": [
-  "FOTOS DO TSE: fonte, página de origem, crédito e autorização já estão preenchidos. Para cada vereador falta só: salvar a foto da página do TSE (link em url_origem) com o número dele (ex.: 40.jpg), subir nesta pasta e preencher 'arquivo' e 'data_coleta'.",
-  "1. Salve a foto nesta pasta com o número do vereador no nome (ex.: 40.jpg). O número de cada um está abaixo.",
-  "2. Preencha os campos do mesmo número: arquivo (ex.: 40.jpg), fonte (ex.: Câmara Municipal de Sorocaba), url_origem (link exato da foto ou da página), credito (como deve aparecer, ex.: Foto: Câmara Municipal de Sorocaba), autorizacao (ex.: resposta da Câmara de 15/12/2026, protocolo nº ...), data_coleta (ex.: 15/12/2026).",
-  "3. Confira se a foto é mesmo da pessoa pelo nome completo; não associe só pelo nome parecido.",
-  "4. A foto só aparece no site se TODOS os campos estiverem preenchidos e o arquivo existir. Faltando algo, continua o ícone neutro.",
-  "5. Na publicação, a foto é reduzida, convertida para WebP e os metadados (inclusive localização) são removidos."
+  "Basta subir nesta pasta a foto com o número do vereador no nome (ex.: 40.jpg). Não é preciso editar este arquivo: fonte, origem, crédito e autorização já estão preenchidos.",
+  "Lista de números: veja o README desta pasta."
  ],
  "fotos": {
   "40": {
