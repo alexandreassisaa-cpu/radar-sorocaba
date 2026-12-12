@@ -98,6 +98,15 @@ Paginação: parâmetros `pag` (página, começa em 1) e `qtd` (itens por págin
 - `https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=ANO&nr_periodo=BIMESTRE&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2001&id_ente=3552205` (Anexo 01: balanço orçamentário; Anexo 02: despesa por função).
 - Registro: `scripts_locais/siconfi_rreo.txt`.
 
+### Contatos dos vereadores e canais da Prefeitura (Radar Cidadão) — verificados em 11/12/2026
+
+- Ficha oficial de cada vereador: `https://sorocaba.camarasempapel.com.br/spl/parlamentar.aspx?id=ID` (Telefone(s), Celular, E-mail, Site, Nº do Gabinete, redes, formulário "Fale com o vereador" em `parlamentar-formulario.aspx?id=ID`), conferida com a API (`parlamentarTelefone`, `parlamentarEmail`). O site da Câmara (camarasorocaba.sp.gov.br) aponta para essas fichas.
+- Nenhuma ficha informa WhatsApp. O campo "Celular" é mostrado como celular divulgado, sem botão de WhatsApp.
+- Divergências: Silvano Júnior sem e-mail na ficha (usado o da API); João Donizeti com e-mail de gabinete fora do domínio da Câmara (mostrado com aviso); Rafael Militão e Rogério Marques sem formulário "Fale com o vereador".
+- Prefeitura (página oficial da Ouvidoria, https://ouvidoria.sorocaba.sp.gov.br/): telefone 156 e (15) 3238-2159; WhatsApp (15) 99129-2426, dias úteis das 8h às 17h; Central 156 on-line 24h (central156.sorocaba.sp.gov.br/atendimento, que redireciona para servicos.sorocaba.sp.gov.br); novo sistema atendimento156.sorocaba.sp.gov.br, com consulta de protocolo e Carta de Serviços; e-mail gabineteouvidoria@sorocaba.sp.gov.br.
+- API pública para abrir ou consultar protocolos: não localizada. O Radar só usa links.
+- Registro: `scripts_locais/contatos_oficiais.json`.
+
 ### Politicômetro
 
 - Não tem API pública autorizada: o `robots.txt` proíbe `/api/` a todos os robôs, e não há documentação, licença de dados nem termos que permitam reuso. O Radar não usa o Politicômetro; usa as mesmas fontes oficiais diretamente (TSE, Câmara, TCE).

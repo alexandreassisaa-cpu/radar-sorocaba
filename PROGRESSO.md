@@ -27,6 +27,13 @@
 - TCE-SP (todos os órgãos, receitas) e SICONFI (RREO) registrados em `scripts_locais/` e montados por `scripts_locais/montar_dados_fase4.py`.
 - Site: seções #contratos e #prefeitura.
 
+## Fase 5 — Radar Cidadão, fase 1 (11/12/2026)
+
+- Contatos: `scripts_locais/contatos_oficiais.json` → `scripts_locais/montar_dados_fase5.py` → `dados.json` (chaves `contato`, `contatos_info`, `prefeitura_canais`).
+- Site: view `#cidadao` (subrotas `nova[/id]`, `falar`, `meus`, `direitos`, `esclarecer[/id]`, `retorno/<id>`), destaque na home, botões no perfil, `btnEscl()` nos documentos.
+- Histórico: `localStorage` chave `radar-cidadao-v1`, só com consentimento.
+- Fase 2: só estudo (RADAR_CIDADAO_FASE2.md); aguarda aprovação e infraestrutura.
+
 ## Próximos passos sugeridos (nesta ordem)
 
 1. Pedidos que se repetem: baixar todas as Indicações (API da Câmara, `sigla=IND`) e agrupar por logradouro normalizado + tipo de pedido; publicar só depois de revisar uma amostra.

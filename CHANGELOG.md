@@ -1,5 +1,14 @@
 # CHANGELOG.md — histórico de alterações
 
+## 11/12/2026 (noite) — Radar Cidadão, fase 1
+
+- Novo módulo **Radar Cidadão — sua cidade, sua voz**: destaque na página inicial, menu do topo e do celular.
+- Formulário de melhoria (sem CPF, telefone, e-mail ou endereço do cidadão), consulta de pedidos oficiais já feitos para o local, gerador de mensagem editável, envio pelo próprio cidadão (e-mail, formulário oficial da Câmara, WhatsApp com escolha do contato, telefone, Central 156).
+- Histórico opcional só no aparelho, com situações, origem de cada informação, pedido de retorno, lembretes de 7/15/30 dias (arquivo de agenda), exportação, importação e exclusão.
+- Contatos oficiais de todos os 27 nomes e canais da Prefeitura verificados em 11/12/2026.
+- Botão "Pedir esclarecimentos ao vereador" em projetos de lei, indicações, emendas, contratos e despesas da Câmara.
+- Estudo da fase 2 em RADAR_CIDADAO_FASE2.md (nada contratado).
+
 ## 11/12/2026 — contratos, Prefeitura e orçamento da cidade
 
 - **Contratos e fornecedores:** 1.329 contratos da Câmara e da Prefeitura publicados no PNCP desde jan/2025, com busca por empresa, CNPJ e objeto, filtros e ficha do fornecedor. Coletor automático semanal no GitHub Actions.

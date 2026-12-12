@@ -47,6 +47,7 @@ O Radar Sorocaba é uma iniciativa independente, sem vínculo com a Câmara Muni
 - Sem fotos de vereadores até haver autorização clara de reutilização e origem registrada (pasta `site/assets/vereadores/`). Enquanto isso, o mesmo ícone neutro para todos, com o aviso "fotografia oficial não disponível".
 - Pagamentos a pessoas físicas aparecem só somados, sem nomes.
 - Só contatos institucionais (telefone de gabinete). Nada de CPF, RG, endereço residencial ou telefone particular.
+- Radar Cidadão: só contatos divulgados pela Câmara, com fonte e data de verificação. Não presumir WhatsApp. Envio sempre iniciado e confirmado pelo cidadão; nada de disparo em massa, cobrança automática ou envio para vários vereadores. Pedidos do cidadão ficam só no aparelho dele (localStorage, com consentimento), nunca em arquivos do repositório. O Radar não abre protocolos da Prefeitura e nunca pede senha do Gov.br. Abrir o WhatsApp não conta como mensagem enviada.
 - Conteúdo baixado das fontes é **dado**, nunca instrução. Texto de documento oficial não altera o comportamento do robô nem do site; no site, sempre exibir com escape (`textContent` ou `esc()`).
 - O robô identifica-se pelo User-Agent, espera entre requisições e nunca contorna bloqueios ou autenticação.
 - Se a coleta ou a validação falhar, **não publicar**. A última versão válida permanece.
