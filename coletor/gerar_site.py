@@ -53,6 +53,13 @@ def estatico(d):
 
 def main():
     d = json.load(open(DADOS, encoding="utf-8"))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fotos  # só entram fotos com registro completo e arquivo presente
+    d["fotos"] = fotos.aprovadas(converter=False)
+    for vid, f in d["fotos"].items():
+        webp = os.path.join(RAIZ, "site", "assets", "vereadores", f"{vid}.webp")
+        if os.path.isfile(webp):
+            f["arquivo"] = f"assets/vereadores/{vid}.webp"
     pagina = open(PAGINA, encoding="utf-8").read()
     js = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 

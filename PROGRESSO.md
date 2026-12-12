@@ -34,6 +34,10 @@
 - Histórico: `localStorage` chave `radar-cidadao-v1`, só com consentimento.
 - Fase 2: só estudo (RADAR_CIDADAO_FASE2.md); aguarda aprovação e infraestrutura.
 
+## Fotografias (11/12/2026)
+
+- Estrutura pronta: `site/assets/vereadores/fotos.json` + `README.md`, `coletor/fotos.py` (validação e conversão), integração em `gerar_site.py` (`D.fotos`) e no `publicar.yml` (instala Pillow). Testada com imagem de teste (não publicada). Falta: autorização e upload das fotos pelo responsável.
+
 ## Próximos passos sugeridos (nesta ordem)
 
 1. Pedidos que se repetem: baixar todas as Indicações (API da Câmara, `sigla=IND`) e agrupar por logradouro normalizado + tipo de pedido; publicar só depois de revisar uma amostra.
