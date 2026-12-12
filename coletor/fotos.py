@@ -9,6 +9,7 @@ cada foto aprovada é reduzida para no máximo 600 px, convertida para WebP e sa
 
 Uso: python3 coletor/fotos.py   (sai com código 0 mesmo sem fotos; avisa o que estiver incompleto)
 """
+import datetime as dt
 import json
 import os
 
@@ -24,7 +25,16 @@ def aprovadas(converter=False):
     reg = json.load(open(REG, encoding="utf-8"))["fotos"]
     ok = {}
     for vid, f in reg.items():
-        if not any(f.get(c) for c in CAMPOS):
+        # Simplificação: se a fonte já está registrada e existe um arquivo com o número do vereador
+        # (ex.: 40.jpg), ele é usado sem precisar editar este registro.
+        if not f.get("arquivo") and f.get("fonte"):
+            for ext in ("jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP"):
+                if os.path.isfile(os.path.join(PASTA, f"{vid}.{ext}")):
+                    f = dict(f, arquivo=f"{vid}.{ext}")
+                    break
+        if f.get("arquivo") and not f.get("data_coleta"):
+            f = dict(f, data_coleta="data do envio ao site (" + dt.date.today().strftime("%d/%m/%Y") + ")")
+        if not any(f.get(c) for c in CAMPOS) or not f.get("arquivo"):
             continue
         falta = [c for c in CAMPOS if not f.get(c)]
         nome_arq = os.path.basename(f.get("arquivo") or "")
