@@ -33,7 +33,7 @@ def aprovadas(converter=False):
                     f = dict(f, arquivo=f"{vid}.{ext}")
                     break
         if f.get("arquivo") and not f.get("data_coleta"):
-            f = dict(f, data_coleta="data do envio ao site (" + dt.date.today().strftime("%d/%m/%Y") + ")")
+            f = dict(f, data_coleta="enviada ao site em " + dt.date.today().strftime("%d/%m/%Y"))
         if not any(f.get(c) for c in CAMPOS) or not f.get("arquivo"):
             continue
         falta = [c for c in CAMPOS if not f.get(c)]
