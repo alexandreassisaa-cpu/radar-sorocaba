@@ -8,7 +8,7 @@ import json, os
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(RAIZ, "site", "dados", "dados.json")
 TSE = os.path.join(RAIZ, "scripts_locais", "tse_eleicao_2024.jsonl")
-CAND = "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/2045202024/71455/"
+CAND = "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/{}/2024/71455"
 
 d = json.load(open(DADOS, encoding="utf-8"))
 linhas = [json.loads(l) for l in open(TSE, encoding="utf-8") if l.strip()]
@@ -24,14 +24,14 @@ for (vid, tse_id, urna, num, partido, res, votos, pct, bens, nbens, grupos, ant)
         "ano": 2024, "tse_id": tse_id, "nome_urna": urna, "numero": num, "partido": partido,
         "resultado": res, "votos": votos, "pct_validos": pct,
         "bens_total": bens, "bens_qtd": nbens, "bens_grupos": grupos,
-        "outras": ant, "url": CAND + tse_id}
+        "outras": ant, "url": CAND.format(tse_id)}
 
 ex = extra["_executivo"]
 def pessoa(x, cargo):
     tse_id, urna, nome, partido, num, res, votos, pct, bens, nbens, grupos, ant = x
     return {"cargo": cargo, "tse_id": tse_id, "nome_urna": urna, "nome": nome, "partido": partido,
             "numero": num, "resultado": res, "votos": votos, "pct_validos": pct, "bens_total": bens,
-            "bens_qtd": nbens, "bens_grupos": grupos, "outras": ant, "url": CAND + tse_id}
+            "bens_qtd": nbens, "bens_grupos": grupos, "outras": ant, "url": CAND.format(tse_id)}
 d["executivo"] = {
     "eleicao": 2024, "prefeito": pessoa(ex["prefeito"], "Prefeito"), "vice": pessoa(ex["vice"], "Vice-prefeito"),
     "votos_validos": 356709, "outros_candidatos": ex["outros_candidatos"], "resultado_url": ex["resultado_url"],
