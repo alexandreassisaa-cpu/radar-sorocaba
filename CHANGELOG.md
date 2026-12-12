@@ -1,5 +1,10 @@
 # CHANGELOG.md — histórico de alterações
 
+## 12/12/2026 — Taxímetro da Câmara
+
+- Novo painel ao vivo na página inicial com três medidas rotuladas: estimativa dos subsídios dos 25 vereadores desde a posse (cálculo do Radar), custo da Câmara desde que a página foi aberta (média de 2025) e valor pago desde janeiro de 2025 (dado oficial do TCE-SP). Conta explicada em "Como calculamos".
+- Corrigido o estouro de largura do painel de custo em telas de 900 a 1100 pixels.
+
 ## 11/12/2026 (noite) — estrutura para fotografias
 
 - Pasta `site/assets/vereadores/` com registro `fotos.json` e passo a passo. O site mostra a foto só com registro completo (fonte, origem, crédito, autorização, data) e exibe o crédito no perfil. Na publicação, as fotos são reduzidas, convertidas para WebP e ficam sem metadados. Nenhuma foto foi adicionada.
