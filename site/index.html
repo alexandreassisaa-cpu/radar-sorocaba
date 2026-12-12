@@ -153,6 +153,7 @@ a.n:hover{background:#fdecec}
 .partes b{font:800 20px var(--h);color:var(--red);white-space:nowrap;margin-top:auto}
 .custo .ref{font-size:13px;color:var(--soft);margin:10px 0 0}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch}.palco{min-height:340px}}
+@media(min-width:900px){.custo .valor{font-size:clamp(26px,3.1vw,48px)}.partes b{font-size:clamp(14px,1.35vw,20px)}.partes span{font-size:13px}.partes div{padding:8px 3px}}
 .linha3{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}
 @media(min-width:760px){.linha3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1100px){.linha3{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -206,6 +207,39 @@ a.n:hover{background:#fdecec}
     <div class="palco" id="palco"><div class="pincel"><h1 id="t-ini">Você sabe quanto custa a Câmara de Sorocaba?</h1></div></div>
     <div class="custo" id="painel-custo"><p class="vazio">Carregando os números oficiais…</p></div>
   </div>
+<style>
+.taxi{margin-top:16px;background:#1d1d1d;color:#fff;border-radius:18px;padding:18px 18px 14px;position:relative;overflow:hidden;border:3px solid #111;box-shadow:inset 0 0 0 2px #333,0 6px 22px rgba(0,0,0,.18)}
+.taxi::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,var(--yel) 0 22px,#111 22px 44px)}
+.taxi .topo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px}
+.taxi h2{font:italic 900 clamp(22px,5.4vw,32px)/1 var(--h);color:var(--yel);text-transform:uppercase;letter-spacing:.01em}
+.aovivo{display:inline-flex;align-items:center;gap:7px;font:700 13px var(--h);color:#fff;background:var(--red2);border-radius:999px;padding:4px 10px;text-transform:uppercase;letter-spacing:.08em}
+.aovivo i{width:9px;height:9px;border-radius:50%;background:#fff;animation:pisca 1.2s infinite}
+@keyframes pisca{50%{opacity:.25}}
+.taxi .grade{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
+@media(min-width:900px){.taxi .grade{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}}
+.medidor{background:#0c0c0c;border:1px solid #333;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.medidor .rot{font:700 14px/1.2 var(--h);color:#ddd;text-transform:uppercase;letter-spacing:.04em}
+.led{font:800 clamp(20px,7vw,34px)/1.1 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color:var(--yel);text-shadow:0 0 12px rgba(255,214,0,.45);font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+@media(min-width:900px){.medidor:first-child .led{font-size:clamp(30px,3vw,42px)}.medidor.menor .led{font-size:clamp(20px,1.9vw,28px)}}
+.medidor .tipo{align-self:flex-start;font:700 11.5px var(--h);text-transform:uppercase;letter-spacing:.06em;border-radius:6px;padding:2px 7px}
+.tipo.est{background:#3a3a3a;color:#ffe680}.tipo.of{background:#1f4d2b;color:#b9f5c6}.tipo.med{background:#4a2323;color:#ffc4c4}
+.medidor p{margin:0;font-size:14px;color:#cfcfcf;line-height:1.35}
+.taxi .rodape{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:12px;font-size:13.5px;color:#cfcfcf}
+.taxi .rodape a{color:var(--yel)}
+.taxi .ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin-top:12px}
+.taxi .ref div{border:1px dashed #555;border-radius:10px;padding:8px 10px;font-size:14px;color:#ddd}
+.taxi .ref b{display:block;font:800 19px var(--h);color:#fff}
+</style>
+<section class="taxi" aria-labelledby="t-taxi">
+  <div class="topo"><h2 id="t-taxi">Taxímetro da Câmara</h2><span class="aovivo"><i></i>ao vivo</span></div>
+  <div class="grade">
+    <div class="medidor"><span class="rot">Salários dos 25 vereadores desde a posse</span><span class="led" id="tx-sub" aria-live="off">—</span><span class="tipo est">estimativa do Radar</span><p id="tx-sub-p"></p></div>
+    <div class="medidor menor"><span class="rot">Custo da Câmara desde que você abriu esta página</span><span class="led" id="tx-vc">R$ 0,00</span><span class="tipo med">média de 2025</span><p id="tx-vc-p"></p></div>
+    <div class="medidor menor"><span class="rot">Pago pela Câmara desde jan/2025</span><span class="led" id="tx-real">—</span><span class="tipo of">dado oficial · TCE-SP</span><p id="tx-real-p"></p></div>
+  </div>
+  <div class="ref" id="tx-ref"></div>
+  <div class="rodape"><span id="tx-nota"></span><a href="#dinheiro">Ver a conta completa →</a><a href="#metodologia">Como calculamos</a></div>
+</section>
   <section class="cid-hero" aria-labelledby="t-cidh">
     <span class="marca-cid">RADAR CIDADÃO — SUA CIDADE, SUA VOZ.</span>
     <h2 id="t-cidh"><span>O que precisa melhorar no seu bairro?</span></h2>
@@ -486,6 +520,7 @@ a.n:hover{background:#fdecec}
       <li><strong>Totais gerais:</strong> cada proposta conta uma vez só, mesmo com vários autores.</li>
       <li><strong>Presença:</strong> sessões com “Presença” ÷ sessões em que o nome aparece no relatório oficial do mês. Ausência justificada aparece separada. Sessões sem relatório não entram.</li>
       <li><strong>Despesas da Câmara:</strong> empenhado líquido = empenhado + reforço − anulação. Empenhado, liquidado e pago nunca são somados entre si. A divisão “por quem recebeu” usa o credor registrado no TCE; as partes somam exatamente o total pago.</li>
+      <li><strong>Taxímetro da Câmara:</strong> (1) estimativa: 24 subsídios de vereador + 1 de presidente por mês (valores da Portaria 001/2026), proporcional ao tempo desde 1º/1/2025, sem 13º, férias ou encargos; (2) média: valor pago em 2025 ÷ segundos do ano, contado desde que a página foi aberta; (3) dado oficial: soma do valor pago registrado no TCE-SP. Os dois primeiros são cálculos do Radar, não pagamentos registrados.</li>
       <li><strong>Custo por habitante:</strong> valor pago no ano ÷ população estimada pelo IBGE para 2025. Média por cadeira = valor pago ÷ 25 cadeiras: é uma média da instituição, não um valor pago a cada vereador.</li>
       <li><strong>Eleição de 2024:</strong> votos e bens declarados conforme o TSE. Cada vereador foi ligado ao registro do TSE pelo nome completo, dentro das candidaturas a vereador de Sorocaba em 2024. Bens declarados não são o patrimônio atual nem o valor de mercado.</li>
       <li><strong>Contratos (PNCP):</strong> contratos publicados no PNCP pela Câmara e pela Prefeitura desde janeiro de 2025. Valor global é o valor contratado, não o pago. Quando o contratado é pessoa física, o nome não é publicado.</li>
@@ -649,6 +684,30 @@ function inicio(){
   $('ativ-per').textContent=`Documentos de 2025 e 2026 (até ${D.ate}), cada um contado uma vez mesmo com vários autores. Apresentar não é aprovar. Fonte: dados abertos da Câmara.`;
   const P=[['Você sabe quanto custa a Câmara?','#dinheiro',''],['Quanto recebe um vereador?','#dinheiro',''],['O que pediram para sua rua?','#bairro',''],['Como seu vereador votou?','#votacoes','não publicado'],['Quantos votos teve na eleição?','#vereadores',''],['Quais bens declarou nas eleições?','#vereadores',''],['Quem recebeu emendas?','#emendas',''],['Quanto custa a Câmara por habitante?','#dinheiro',''],['Quanto custou a campanha?','#vereadores','em preparação'],['Quais propostas viraram lei?','https://sorocaba.camarasempapel.com.br/legislacao/','leis na Câmara'],['Quais empresas recebem dinheiro público?','#contratos',''],['Quanto a cidade arrecada e gasta?','#prefeitura','']];
   $('perguntas').innerHTML=P.map(([t,h,s])=>`<a href="${esc(h)}">${esc(t)}${s?`<span>${esc(s)}</span>`:''}</a>`).join('');
+}
+
+
+/* ---------- TAXÍMETRO DA CÂMARA ---------- */
+let taxiTimer=null;
+function taximetro(){
+  const S=D.subsidio,C=D.despesas_camara;if(!S||!C)return;
+  const brlc=v=>(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const posse=new Date('2025-01-01T00:00:00-03:00').getTime();
+  const mensal=24*S.vereador+S.presidente;              // 25 cadeiras: 24 vereadores + presidente (centavos/mês)
+  const porMs=mensal*12/(365.25*864e5);                  // subsídio proporcional ao tempo
+  const x25=C.anos['2025'].pago,porSeg25=x25/(365*86400); // custo médio por segundo em 2025 (centavos)
+  const real=C.meses.reduce((t,m)=>t+m[6],0),ult=C.meses[C.meses.length-1][0].split('-');
+  const aberto=Date.now();
+  $('tx-sub-p').textContent=`25 subsídios por mês (24 × ${brl(S.vereador)} + presidente ${brl(S.presidente)}), proporcional ao tempo desde 1º/1/2025. Valor bruto da ${S.documento.split(' (')[0]}, sem 13º, férias ou encargos. A folha real ainda não foi integrada.`;
+  $('tx-vc-p').textContent=`Ritmo médio de ${brlc(porSeg25)} por segundo: tudo o que a Câmara pagou em 2025 dividido pelos segundos do ano.`;
+  $('tx-real').textContent=brlc(real);
+  $('tx-real-p').textContent=`Soma do valor pago, de janeiro de 2025 a ${MESX[+ult[1]-1]} de ${ult[0]}. Este número não sobe sozinho: muda quando o TCE publica um mês novo.`;
+  const pop=D.ibge&&D.ibge.populacao;
+  $('tx-ref').innerHTML=[[`${brlc(Math.round(porSeg25*60))}`,'por minuto (média 2025)'],[`${brlc(Math.round(porSeg25*3600))}`,'por hora (média 2025)'],[`${brl(Math.round(x25/365))}`,'por dia (média 2025)'],pop?[`${brl(Math.round(x25/pop))}`,'por habitante em 2025']:null].filter(Boolean).map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join('');
+  $('tx-nota').textContent=`Cada medida diz o que é: estimativa, média ou dado oficial.`;
+  const lento=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tick=()=>{const t=Date.now();$('tx-sub').textContent=brlc(Math.floor((t-posse)*porMs));$('tx-vc').textContent=brlc(Math.floor((t-aberto)/1000*porSeg25))};
+  tick();clearInterval(taxiTimer);taxiTimer=setInterval(()=>{if(!document.hidden&&$('v-inicio').classList.contains('on'))tick()},lento?1000:100);
 }
 
 /* ---------- VEREADORES ---------- */
@@ -1275,7 +1334,7 @@ function iniciar(j){
   if(I.cidade){$('palco').style.backgroundImage=`url("${I.cidade.url}")`;$('palco').insertAdjacentHTML('beforeend',`<span class="credito"><a href="${esc(I.cidade.pagina)}">${esc(I.cidade.credito)}</a></span>`);$('cidade').style.backgroundImage=`url("${I.cidade.url}")`}
   if(I.bandeira)$('band').innerHTML=`<img src="${esc(I.bandeira.url)}" alt="Bandeira do Município de Sorocaba" width="96" height="64" loading="lazy"><span><strong>Sorocaba – São Paulo – Brasil</strong><br>Bandeira do Município de Sorocaba<br><a href="${esc(I.bandeira.pagina)}">Imagem: Wikimedia Commons (domínio público)</a></span>`;
   const est=$('estatico');if(est)est.remove();
-  inicio();lista();presencaGeral();sessoes();dinheiro();emendas();executivo();prefeitura();rota();
+  inicio();taximetro();lista();presencaGeral();sessoes();dinheiro();emendas();executivo();prefeitura();rota();
 }
 function falha(){
   const m=document.querySelector('meta[name="radar:atualizado"]');const dt=m&&!/ATUALIZADO/.test(m.content)?m.content:'';
